@@ -32,7 +32,7 @@
   <!-- "?v=..." is the version of our own files: change it (here and at the bottom)
        whenever styles.css, geo.js or app.js change, so browsers that kept the old
        files fetch the new ones together with the new page. -->
-  <link rel="stylesheet" href="styles.css?v=2026-11-23.1">
+  <link rel="stylesheet" href="styles.css?v=2026-11-23.3">
   <!-- Visitor statistics (Umami Cloud): no cookies, nothing personal. It only counts
        visits on the live site (data-domains: halfwaytrips.com and www), so testing on your computer isn't counted. The website ID is public
        by nature. What else is counted: see track() in app.js. -->
@@ -232,8 +232,10 @@
     <section class="results-grid">
       <div class="table-box">
         <div class="table-top">
-          <h2 id="results-title">Ranked meeting spots</h2>
-          <p id="results-subtitle">Dates that work for everyone · cheapest total first</p>
+          <!-- Before a search it says what it is ("How it works", with the three steps
+               below); a search makes it "Ranked meeting spots" (app.js setResultsMode) -->
+          <h2 id="results-title">How it works</h2>
+          <p id="results-subtitle">Your results will show here, cheapest total first</p>
           <!-- Sorting: shown once there are at least two exact matches to sort -->
           <div class="chips" id="sort-chips" hidden>
             <button type="button" class="chip is-selected" data-sort="cheapest">Cheapest</button>
@@ -373,8 +375,8 @@
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <script src="auth.js?v=2026-11-23.1"></script>
-  <script src="geo.js?v=2026-11-23.1"></script>
-  <script src="app.js?v=2026-11-23.1"></script>
+  <script src="auth.js?v=2026-11-23.3"></script>
+  <script src="geo.js?v=2026-11-23.3"></script>
+  <script src="app.js?v=2026-11-23.3"></script>
 </body>
 </html>

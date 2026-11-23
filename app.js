@@ -594,9 +594,11 @@ function showMessage(html, isError = false) {
   rowsEl.innerHTML = `<div class="state-message${isError ? " is-error" : ""}">${html}</div>`;
 }
 
-// While a search runs: a line that changes every few seconds and a bar that
-// slowly fills, so it's clear something is happening — a search can take up
-// to ~20 seconds. (The steps follow the clock: the function answers once, at
+// While a search runs: a line that changes every few seconds and two planes,
+// one from you and one from them, flying along dotted routes towards the
+// meeting point in the middle (like the logo) — the dots turn orange (and
+// green) behind them, slowly, so it's clear something is happening: a search
+// can take up to ~20 seconds. (The steps follow the clock: the function answers once, at
 // the end, so they say what it is doing in general, not how far it got.)
 const PROGRESS_STEP_MS = 3000;
 let progressTimer = 0;
@@ -633,11 +635,13 @@ function showProgress(steps) {
   const ghost = '<div class="sk-row"><span class="sk-lines"><i></i><i></i><i></i></span><span class="sk-price"><i></i><i></i></span></div>';
   rowsEl.innerHTML = `
     <div class="search-progress">
-      <div class="sp-bar" aria-hidden="true"><span></span></div>
+      <div class="sp-meet" aria-hidden="true"></div>
+      <div class="sp-names" aria-hidden="true"><span>${esc(meetNames()[0])}</span><span>${esc(meetNames()[1])}</span></div>
       <p class="sp-text" aria-live="off">${esc(steps[0])}</p>
       <p class="sp-note">This can take up to 20 seconds.</p>
     </div>
     <div class="skeleton" aria-hidden="true">${ghost.repeat(5)}</div>`;
+  flyToTheMiddle(rowsEl.querySelector(".sp-meet"));
   let step = 0;
   progressTimer = setInterval(() => {
     const text = rowsEl.querySelector(".sp-text");
@@ -649,6 +653,72 @@ function showProgress(steps) {
 
 // A new line under the bar (it fades in). `hold`: keep it until the answer
 // comes, e.g. "… trying 4 h" while the time rule widens.
+// The names under the two ends: the first departure, and the second (or "2 others")
+function meetNames() {
+  const origins = state.lastSearch?.origins ?? [];
+  if (origins.length < 2) return ["You", "Them"];
+  return [origins[0].label, origins.length === 2 ? origins[1].label : `${origins.length - 1} others`];
+}
+
+// The two planes: drawn at the box's real width (so the dots and planes keep
+// their size on a phone), moving until the results replace them. Quick at
+// first, then slower and slower over ~20 s, never quite arriving — like a bar
+// that fills. (With "reduce motion" on: the planes wait halfway.)
+const PLANE_PATH = "M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"; // (Material icon "flight", Apache 2.0)
+const MEET_SECONDS = 20;
+function flyToTheMiddle(box) {
+  if (!box) return;
+  const w = Math.max(240, Math.round(box.clientWidth));
+  const h = 84;
+  const mid = w / 2;
+  const routes = [`M14 ${h - 14} Q${w * 0.2} 22 ${mid} 24`, `M${w - 14} ${h - 14} Q${w * 0.8} 22 ${mid} 24`];
+  box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+    ${routes.map((d) => `<path class="sp-route" d="${d}"></path>`).join("")}
+    <g class="sp-dots"></g>
+    <circle class="sp-end-0" cx="14" cy="${h - 14}" r="7"></circle>
+    <circle class="sp-end-1" cx="${w - 14}" cy="${h - 14}" r="7"></circle>
+    <circle class="sp-meet-glow" cx="${mid}" cy="24" r="16"></circle><circle class="sp-meet-point" cx="${mid}" cy="24" r="9"></circle>
+    <g class="sp-plane sp-plane-0"><path d="${PLANE_PATH}"></path></g>
+    <g class="sp-plane sp-plane-1"><path d="${PLANE_PATH}"></path></g>
+  </svg>`;
+  const paths = [...box.querySelectorAll(".sp-route")];
+  const planes = [...box.querySelectorAll(".sp-plane")];
+  const lengths = paths.map((p) => p.getTotalLength());
+  // the dots: about one every 17 px along each route, the ends and the middle left free
+  const dots = paths.flatMap((path, side) => {
+    const n = Math.max(6, Math.round(lengths[side] / 17));
+    return Array.from({ length: n - 1 }, (_, i) => {
+      const len = (lengths[side] * (i + 1)) / n;
+      const p = path.getPointAtLength(len);
+      return { side, len, x: p.x, y: p.y };
+    });
+  });
+  box.querySelector(".sp-dots").innerHTML = dots.map((d) => `<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="3.2"></circle>`).join("");
+  const circles = [...box.querySelectorAll(".sp-dots circle")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const start = performance.now();
+  // a plane at `len` along its route, its nose along the route
+  function place(side, len) {
+    const path = paths[side];
+    const at = Math.max(12, len);
+    const a = path.getPointAtLength(Math.max(0, at - 1));
+    const b = path.getPointAtLength(Math.min(lengths[side], at + 1));
+    const p = path.getPointAtLength(at);
+    const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 90;
+    planes[side].setAttribute("transform", `translate(${(p.x - 12).toFixed(1)} ${(p.y - 12).toFixed(1)}) rotate(${angle.toFixed(1)} 12 12)`);
+  }
+  function frame(now) {
+    if (!box.isConnected) return; // the results are in
+    const t = Math.min(1, (now - start) / (MEET_SECONDS * 1000));
+    const progress = still ? 0.5 : 0.94 * (1 - Math.pow(1 - t, 2.4));
+    dots.forEach((d, i) => circles[i].classList.toggle(`is-done-${d.side}`, d.len <= lengths[d.side] * progress));
+    place(0, lengths[0] * progress);
+    place(1, lengths[1] * progress);
+    if (!still) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
 function showProgressText(text, { hold = false } = {}) {
   if (hold) clearInterval(progressTimer);
   const el = rowsEl.querySelector(".sp-text");
@@ -1797,35 +1867,58 @@ function tripFromSelect(button) {
 const travellersLabel = (people) => `${people} traveller${people === 1 ? "" : "s"}`;
 const dayLabel = (dateStr) => `${weekday(dateStr)} ${formatDay(dateStr)}`;
 
-// One traveller: their route and flight times, their price, their Book button.
-// (On longer stays a traveller may fly a day apart: their own dates are on the leg.)
+// One traveller, one card (the same for two people or eight): who and their
+// price on top; out and back side by side, each as "15:00 ✈ 18:43" with the
+// airports under it; how long, direct or not, and their Book button. (On
+// longer stays a traveller may fly a day apart: their own dates are on the leg.)
+// Landing times are estimates: the small print at the end of the page says so.
+const PLANE_RIGHT = `<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><g transform="rotate(90 12 12)"><path fill="currentColor" d="${PLANE_PATH}"></path></g></svg>`;
+
 function tripFlightHtml(leg, i, n, t) {
   const info = state.origins[i] ?? {};
   const name = i === 0 ? `You · ${info.label}` : n === 2 ? `Them · ${info.label}` : info.label;
   const departDate = leg.departDate ?? t.departDate;
   const returnDate = leg.returnDate ?? t.returnDate;
+  const home = info.code ?? leg.origin;
   const stops = `<span class="${leg.transfers === 0 ? "direct" : ""}">${stopsLabel(leg.transfers)}</span>`;
-  const times = leg.timesKnown
-    ? `Out <strong>${dayLabel(leg.outDepart.slice(0, 10))} · ${hhmm(leg.outDepart)} → ≈${hhmm(leg.outArrive)}</strong>${dayShiftMarker(leg.outDepart, leg.outArrive)}<br>
-       Back <strong>${dayLabel(leg.retDepart.slice(0, 10))} · ${hhmm(leg.retDepart)} → ≈${hhmm(leg.retArrive)}</strong>${dayShiftMarker(leg.retDepart, leg.retArrive)}<br>
-       ≈${durationLabel(leg.outMinutes)} each way · ${stops}`
-    : `Out ${dayLabel(departDate)} · back ${dayLabel(returnDate)} · ${stops}<br>Flight times not available for this fare`;
+  // "Out · Sat Dec 5" over "15:00 ✈ 18:43" over "STO  PMI"
+  const flight = (label, fromIso, toIso, a, b) => `
+        <div class="tr-leg">
+          <div class="tr-label">${label} · ${dayLabel(fromIso.slice(0, 10))}</div>
+          <div class="tr-times"><span>${hhmm(fromIso)}</span><span class="tr-line">${PLANE_RIGHT}</span><span>${hhmm(toIso)}${dayShiftMarker(fromIso, toIso)}</span></div>
+          <div class="tr-codes"><span>${esc(a)}</span><span>${esc(b)}</span></div>
+        </div>`;
+  const legs = leg.timesKnown
+    ? `<div class="tr-legs">${flight("Out", leg.outDepart, leg.outArrive, home, t.code)}${flight("Back", leg.retDepart, leg.retArrive, t.code, home)}</div>`
+    : `<div class="tr-legs">
+        <div class="tr-leg"><div class="tr-label">Out</div><div class="tr-day">${dayLabel(departDate)}</div></div>
+        <div class="tr-leg"><div class="tr-label">Back</div><div class="tr-day">${dayLabel(returnDate)}</div></div>
+      </div>
+      <div class="tr-note">Flight times aren't known for this fare</div>`;
   const price = leg.count > 1
-    ? `<div class="tp-price">${formatPrice(leg.subtotal, state.currency)}</div><div class="tp-price-sub">${leg.count} × ${formatPrice(leg.price, state.currency)}</div>`
-    : `<div class="tp-price">${formatPrice(leg.price, state.currency)}</div><div class="tp-price-sub">1 traveller</div>`;
+    ? `${formatPrice(leg.subtotal, state.currency)}<small>${leg.count} × ${formatPrice(leg.price, state.currency)}</small>`
+    : formatPrice(leg.price, state.currency);
   // The link itself is fetched when the button is pressed (section 7c).
   const book = info.code
-    ? `<button type="button" class="book-btn is-primary" data-from="${esc(info.code)}" data-to="${esc(t.code)}" data-depart="${esc(departDate)}" data-return="${esc(returnDate ?? "")}" data-adults="${leg.count}">Book ${leg.count > 1 ? `${leg.count} seats ` : ""}on Aviasales<span class="book-arrow" aria-hidden="true">↗</span></button>`
+    ? `<button type="button" class="book-btn is-primary" aria-label="Book ${leg.count > 1 ? `${leg.count} seats ` : ""}on Aviasales" data-from="${esc(info.code)}" data-to="${esc(t.code)}" data-depart="${esc(departDate)}" data-return="${esc(returnDate ?? "")}" data-adults="${leg.count}">Book${leg.count > 1 ? ` ${leg.count} seats` : ""}<span class="book-arrow" aria-hidden="true">↗</span></button>`
     : "";
   return `
-    <div class="tp-flight">
-      <div>
-        <div class="traveler-head"><span class="dot dot-${i % 8}"></span><span class="who">${esc(name)}</span>${apartHtml(leg)}</div>
-        <div class="tp-route">${esc(info.label)} → ${esc(t.name)}</div>
-        <div class="tp-legs">${times}</div>
+    <div class="tp-row">
+      <div class="tr-top">
+        <span class="traveler-head"><span class="dot dot-${i % 8}"></span><span class="who">${esc(name)}</span>${apartHtml(leg)}</span>
+        <span class="tr-price">${price}</span>
       </div>
-      <div class="tp-buy">${price}${book}</div>
+      ${legs}
+      <div class="tr-bottom"><span class="tr-meta">${leg.timesKnown ? `${durationLabel(leg.outMinutes)} each way · ` : ""}${stops}</span>${book}</div>
     </div>`;
+}
+
+// "You land 36 min apart" (two of you) / "You all land within 1 h 10" — in the banner
+function gapPillHtml(t) {
+  if (t.arrivalGapHours == null) return "";
+  const minutes = Math.round(t.arrivalGapHours * 60);
+  const words = minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${String(minutes % 60).padStart(2, "0")}` : ""}`;
+  return `<div class="tp-gap">${PLANE_RIGHT}${t.travelers.length === 2 ? `You land ${words} apart` : `You all land within ${words}`}</div>`;
 }
 
 function tripPageHtml(t) {
@@ -1833,22 +1926,21 @@ function tripPageHtml(t) {
   const people = t.travelers.reduce((sum, leg) => sum + leg.count, 0);
   return `
     <div class="tp-topbar"><button type="button" class="back-link" id="trip-back">← Back to results</button>${pageActionsHtml()}</div>
-    <div class="tp-head">
+    <div class="tp-head tp-head-trip">
       <div>
         <div class="hero-badge">YOUR TRIP</div>
         <h2>${esc(t.name)}</h2>
         ${t.country ? `<div class="tp-country">${esc(t.country)}</div>` : ""}
         <div class="tp-when">${dayLabel(t.departDate)} → ${dayLabel(t.returnDate)} · ${nightsLabel(t.nights)} · ${travellersLabel(people)}</div>
+        ${gapPillHtml(t)}
       </div>
       <div class="tp-total"><strong>${formatPrice(t.total, state.currency)}</strong><span>in total, for ${peopleLabel(people)}</span>${t.savedTotal != null ? `<span class="tp-was">${formatPrice(t.savedTotal, state.currency)} when you saved it</span>` : ""}</div>
     </div>
 
     <section class="tp-card">
       <h3>Book your flights</h3>
-      <p class="tp-sub">Everyone books their own flight, from their own airport${t.travelers.some((leg) => leg.apart) ? " — on the dates shown for each of you" : ", on the same dates"}.</p>
-      ${t.travelers.map((leg, i) => tripFlightHtml(leg, i, n, t)).join("")}
-      ${gapNoteHtml(t)}
-      <p class="tp-disclosure">You book directly on Aviasales. Prices come from recent searches, so the live price can be a little different. If you book through these buttons we may earn a small commission, at no extra cost to you.</p>
+      <p class="tp-sub">Each of you books your own flight${t.travelers.some((leg) => leg.apart) ? ", on the dates shown for each of you" : ""}.</p>
+      <div class="tp-rows">${t.travelers.map((leg, i) => tripFlightHtml(leg, i, n, t)).join("")}</div>
     </section>
 
     <!-- Room for what goes with the trip: hotels for these dates, offers... -->
@@ -1856,7 +1948,10 @@ function tripPageHtml(t) {
       <h3>Where to stay in ${esc(t.name)}</h3>
       <p class="tp-sub">${dateRange(t.departDate, t.returnDate)} · ${nightsLabel(t.nights)} · ${travellersLabel(people)}</p>
       <div class="tp-placeholder">Hotel ideas for these dates will appear here.</div>
-    </section>`;
+    </section>
+
+    <!-- The small print, at the end of the page (nothing under the flights) -->
+    <p class="tp-fine">Landing times and flight lengths are estimates. Prices come from recent searches, so the live price on Aviasales can be a little different. You book directly on Aviasales; if you book through these buttons we may earn a small commission, at no extra cost to you.</p>`;
 }
 
 // Shows a page (a trip, or a good place) in place of the list.

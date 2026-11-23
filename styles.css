@@ -509,16 +509,23 @@ button, input, select { font-family: inherit; }
 .story strong { display: block; margin-top: 3px; font-family: var(--font-display); font-size: 16px; font-weight: 600; }
 .story span { display: block; margin-top: 2px; color: var(--soft); font-size: 13px; line-height: 1.45; }
 
-/* While a search runs (app.js showProgress): a bar that slowly fills, with a
-   soft shine moving along it, and a line that changes every few seconds */
-.search-progress { padding: 30px 24px 34px; border-top: 1px solid var(--line); }
-.sp-bar { height: 6px; border-radius: 999px; background: var(--tint); overflow: hidden; }
-.sp-bar span {
-  display: block; width: 4%; height: 100%; border-radius: inherit;
-  background: linear-gradient(90deg, var(--action) 0%, #F8D488 50%, var(--action) 100%); background-size: 200% 100%;
-  animation: sp-fill 20s cubic-bezier(0.15, 0.6, 0.35, 1) forwards, sp-shine 1.6s linear infinite;
-}
-@keyframes sp-fill { to { width: 94%; } }
+/* While a search runs (app.js showProgress, flyToTheMiddle): two planes, one
+   from each end, fly along dotted routes to the meeting point in the middle;
+   the dark dots turn orange (yours) and green (theirs) behind them. Under it,
+   a line that changes every few seconds. */
+.search-progress { padding: 26px 24px 34px; border-top: 1px solid var(--line); }
+.sp-meet { height: 84px; }
+.sp-meet svg { display: block; overflow: visible; }
+.sp-route { fill: none; stroke: none; }
+.sp-dots circle { fill: var(--ink); opacity: 0.8; transition: fill 0.3s, opacity 0.3s; }
+.sp-dots circle.is-done-0 { fill: var(--c0); opacity: 1; }
+.sp-dots circle.is-done-1 { fill: var(--c1); opacity: 1; }
+.sp-end-0, .sp-plane-0 { fill: var(--c0); }
+.sp-end-1, .sp-plane-1 { fill: var(--c1); }
+.sp-meet-point { fill: var(--action); }
+.sp-meet-glow { fill: var(--action); opacity: 0.3; }
+.sp-plane { filter: drop-shadow(0 2px 3px rgba(42, 29, 22, 0.2)); }
+.sp-names { display: flex; justify-content: space-between; margin-top: 2px; color: var(--soft); font-size: 12px; font-weight: 800; }
 @keyframes sp-shine { from { background-position: 200% 0; } to { background-position: 0 0; } }
 .sp-text { margin: 16px 0 4px; color: var(--ink); font-size: 15px; font-weight: 700; }
 .sp-text.is-new { animation: sp-in 0.35s ease-out; }
@@ -539,7 +546,6 @@ button, input, select { font-family: inherit; }
   animation: sp-shine 1.6s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .sp-bar span { width: 40%; animation: none; }
   .sp-text.is-new { animation: none; }
   .sk-lines i, .sk-price i { animation: none; }
 }
@@ -684,6 +690,30 @@ button, input, select { font-family: inherit; }
 .book-btn.is-primary { padding: 10px 18px; border-color: var(--action); background: var(--action); color: var(--action-ink); font-size: 14px; }
 .book-btn.is-primary:hover { border-color: var(--action-hover); background: var(--action-hover); }
 .tp-disclosure { margin: 14px 0 0; color: var(--soft); font-size: 12px; }
+
+/* A trip's flights: one card per traveller (app.js tripFlightHtml) — who and
+   their price on top, out and back side by side ("15:00 ✈ 18:43", the
+   airports under it), how long and Book at the bottom. The arrival gap is a
+   pill in the banner, and the small print comes at the end of the page. */
+.tp-rows { display: grid; gap: 10px; }
+.tp-row { padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--tint-strong); }
+.tr-top, .tr-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tr-price { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.1; text-align: right; white-space: nowrap; }
+.tr-price small { display: block; color: var(--soft); font-family: var(--font-body); font-size: 11px; font-weight: 600; }
+.tr-legs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 8px 0 10px; }
+.tr-label { color: var(--soft); font-size: 10.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; }
+.tr-times { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-family: var(--font-display); font-size: 21px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.2px; white-space: nowrap; }
+.tr-times sup { color: var(--accent); font-size: 10px; font-weight: 800; } /* (+1: lands the next day) */
+.tr-line { position: relative; flex: 1; min-width: 14px; height: 1.5px; background: var(--pill-border); }
+.tr-line svg { position: absolute; left: 50%; top: 50%; padding: 0 2px; transform: translate(-50%, -50%); color: var(--soft); background: var(--tint-strong); }
+.tr-codes { display: flex; justify-content: space-between; margin-top: 1px; color: var(--soft); font-size: 10px; font-weight: 800; letter-spacing: 0.6px; }
+.tr-times, .tr-codes { max-width: 250px; } /* (wide screens: the line between the times stays short) */
+.tr-day { margin-top: 3px; font-weight: 700; }
+.tr-note { margin: -2px 0 8px; color: var(--soft); font-size: 12px; }
+.tr-meta { color: var(--soft); font-size: 12px; font-weight: 600; }
+.tr-bottom .book-btn { padding: 7px 18px; }
+.tp-gap { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); font-size: 12px; font-weight: 800; }
+.tp-fine { margin: 0 6px; color: var(--soft); font-size: 11.5px; line-height: 1.5; text-align: center; }
 .tp-placeholder {
   padding: 22px; border: 1.5px dashed var(--pill-border); border-radius: 20px;
   background: var(--tint-strong); color: var(--soft); font-size: 14px; text-align: center;
@@ -1289,6 +1319,26 @@ body:has(.home-more) .page-footer { margin-top: 0; }
   .tp-head { padding: 24px; }
   .tp-head h2 { font-size: 34px; }
   .tp-total { text-align: left; }
+  /* A trip's page: a slim banner (the place, dates and total on one line), small
+     words, both flights on the first screen */
+  .trip-page { gap: 12px; padding-top: 12px; }
+  .tp-head-trip { flex-wrap: nowrap; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 22px; }
+  .tp-head-trip .hero-badge, .tp-head-trip .tp-country { display: none; }
+  .tp-head-trip h2 { font-size: 26px; letter-spacing: -0.4px; }
+  .tp-head-trip .tp-when { margin-top: 4px; font-size: 12.5px; }
+  .tp-head-trip .tp-total { flex: none; text-align: right; }
+  .tp-head-trip .tp-total strong { font-size: 24px; }
+  .tp-head-trip .tp-total span { font-size: 11px; }
+  .tp-head-trip .tp-gap { margin-top: 6px; font-size: 11.5px; }
+  .trip-page .tp-card { padding: 14px 16px; }
+  .trip-page .tp-card h3 { font-size: 17px; }
+  .trip-page .tp-card .tp-sub { margin-bottom: 8px; font-size: 12px; }
+  .tp-row { padding: 10px 12px; }
+  .tr-legs { gap: 12px; margin: 4px 0 6px; }
+  .tr-times { font-size: 17px; }
+  .tr-price { font-size: 18px; }
+  .tr-bottom .book-btn { padding: 6px 16px; }
+  .tp-fine { font-size: 11px; }
   .tp-flight { grid-template-columns: minmax(0, 1fr); }
   .tp-buy { text-align: left; }
   .alts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1301,9 +1351,16 @@ body:has(.home-more) .page-footer { margin-top: 0; }
   .story { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px 16px 22px; }
   /* Places people meet: two by two */
   .home-more { margin-top: 10px; padding: 64px 0 52px; }
-  .hm-inner { padding: 0 16px; }
-  .hm-head h2 { font-size: 24px; }
+  .hm-inner { padding: 0; } /* (the page's own 16px on each side is enough) */
+  /* the title on one line, "All destinations" right under it */
+  .hm-head { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 16px; }
+  .hm-head h2 { font-size: 24px; white-space: nowrap; }
   .hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  /* two cards side by side: smaller insides, so "Copenhagen" fits */
+  .hm-grid .dest-card { padding: 14px 14px 12px; }
+  .hm-grid .dest-card .dc-photo { width: calc(100% + 28px); margin: -14px -14px 8px; }
+  .hm-grid .dest-card .dc-city { font-size: 19px; overflow-wrap: anywhere; }
+  .hm-grid .dest-card .dc-go { font-size: 12.5px; }
 
   /* A good place's page: the steps use the whole width */
   .pp-step > :not(.pp-step-head) { margin-left: 0; }
