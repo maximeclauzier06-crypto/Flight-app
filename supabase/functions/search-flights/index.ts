@@ -509,6 +509,42 @@ async function flushToDatabase(): Promise<void> {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   The anonymous search log (table search_log, supabase/search-log.sql): one
+   row per search made on the live site — the airports, how many people,
+   where to, the kind of stay, how far ahead, what it found. Never who: no IP
+   address, no account, and the database rounds the time to the hour. Only
+   searches from the site itself are kept (a browser says which site it comes
+   from: the Origin header) — not tests on your computer, and not the price
+   alerts' morning checks (they come from the server, without one). It never
+   gets in the way: written after the answer, and a failure is ignored.
+--------------------------------------------------------------------------- */
+const LOG_FROM = new Set(["https://halfwaytrips.com", "https://www.halfwaytrips.com"]);
+type SearchLogRow = {
+  origins: string[]; counts: number[]; destination: string | null; destination_name: string | null;
+  stay: string; nights: number; depart_date: string | null; max_gap_hours: number; currency: string;
+  found: number; good_places: number | null; cheapest_total: number | null; top_destination: string | null; elapsed_ms: number;
+};
+function logSearch(req: Request, url: URL, row: SearchLogRow) {
+  if (dbDisabled || !LOG_FROM.has(req.headers.get("origin") ?? "")) return;
+  const why = (url.searchParams.get("why") ?? "").replace(/[^a-z-]/g, "").slice(0, 16) || null; // bar, gap, stay, currency, retry, suggest, place, wider
+  const body = {
+    ...row,
+    why,
+    travellers: row.counts.reduce((a, b) => a + b, 0),
+    lead_days: row.depart_date ? Math.round((Date.parse(row.depart_date) - Date.now()) / 86_400_000) : null,
+    cheapest_total: row.cheapest_total == null ? null : Math.round(row.cheapest_total),
+  };
+  const write = fetch(`${SUPABASE_URL}/rest/v1/search_log`, {
+    method: "POST",
+    headers: { ...dbHeaders(), Prefer: "return=minimal" },
+    body: JSON.stringify(body),
+  }).then(() => {}, () => {});
+  // (Supabase lets it finish after the answer has gone)
+  // deno-lint-ignore no-explicit-any
+  (globalThis as any).EdgeRuntime?.waitUntil?.(write);
+}
+
 const cacheKey = (origin: string, destination: string, departDateParam: string, length: number) =>
   [origin, destination, BASE_CURRENCY, departDateParam, length].join("_");
 
@@ -1313,6 +1349,16 @@ Deno.serve(async (req) => {
         toWanted: (usd) => Math.round(usd * (rate ?? 1)),
       });
       await flushToDatabase();
+      const okOptions = trip.windows.flatMap((w) => w.options).filter((o) => o.status === "ok" && o.total != null);
+      logSearch(req, url, {
+        origins: codes, counts, destination, destination_name: trip.destination?.name ?? null,
+        stay: searchOptions.mode === "specific" ? "dates" : type ? tripParam : "nights",
+        nights: baseNights, depart_date: searchOptions.mode === "specific" ? searchOptions.departDate : null,
+        max_gap_hours: maxGapHours, currency: rate === null ? BASE_CURRENCY : wantedCurrency,
+        found: okOptions.length, good_places: null,
+        cheapest_total: okOptions.length ? Math.min(...okOptions.map((o) => o.total as number)) : null,
+        top_destination: null, elapsed_ms: Date.now() - startedAt,
+      });
       return new Response(
         JSON.stringify({
           mode: "trip",
@@ -1577,6 +1623,20 @@ Deno.serve(async (req) => {
       .map(goodPlace)
       .filter((g): g is GoodPlace => g !== null)
       .sort((x, y) => x.total - y.total);
+
+    logSearch(req, url, {
+      origins: codes, counts, destination: null, destination_name: null,
+      stay: searchOptions.mode === "specific" ? "dates"
+        : searchOptions.weekendOnly && baseNights === 2 ? "weekend"
+        : searchOptions.weekendOnly && baseNights === 3 ? "long"
+        : baseNights === 7 ? "week" : "nights",
+      nights: baseNights, depart_date: searchOptions.mode === "specific" ? searchOptions.departDate : null,
+      max_gap_hours: maxGapHours, currency,
+      found: results.length, good_places: goodPlaces.length,
+      cheapest_total: results[0]?.total ?? null,
+      top_destination: results[0]?.destination ?? goodPlaces[0]?.destination ?? null,
+      elapsed_ms: Date.now() - startedAt,
+    });
 
     return new Response(
       JSON.stringify({

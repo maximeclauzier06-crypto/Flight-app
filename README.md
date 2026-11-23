@@ -75,7 +75,7 @@ The page talks to the Supabase function below, so you need internet.
 
 The live site is published by GitHub Pages from the `main` branch: every push
 updates it within a few minutes. Browsers may keep a file for 10 minutes, so
-`index.html` links our files with a version (`styles.css?v=2026-11-23.3`): change
+`index.html` links our files with a version (`styles.css?v=2026-11-23.4`): change
 that date in all its links (and in the other pages') whenever `styles.css`, `auth.js`, `geo.js` or `app.js`
 change, so nobody gets the new page with an old stylesheet. The `CNAME` file holds the domain
 (`halfwaytrips.com`, bought separately); its DNS points to GitHub Pages.
@@ -98,6 +98,7 @@ change, so nobody gets the new page with an old stylesheet. The `CNAME` file hol
 | `supabase/calendar_cache.sql` | One-time SQL that creates the table where answers are remembered | Run once, then leave it |
 | `account.html`, `account.js`, `auth.js` | Accounts. **Sign in** (top bar; in the ☰ menu on phones) opens `account.html`: your email → a link (or a code) by email, no password. Signed in, it has two columns: your account and **New price alert** on the left, and on the right your price alerts (what each one's last check found: Edit, Pause, Delete), your saved trips (a trip still to come opens again on its own page — **See this trip**, with today's prices and the price you saved it at; a good place opens its dates; a trip whose dates have passed searches the same kind of stay), your 5 latest searches (each with **Search again**), Sign out and Delete my account. `auth.js` (on every page) does the signing in with Supabase Auth, keeps the session in the browser until you sign out, talks to your rows in the database, and turns "Sign in" into "Account". On the home page (`app.js` section 9): **♡ Save** on a trip's and a good place's page; each search from the bar goes to your latest searches (`rememberSearch`), and the airports of the newest one are filled in when you come back | The texts are in `account.html` and `account.js`. The setup in Supabase: "Setting up accounts" below |
 | `supabase/emails/` | The two sign-in emails: `welcome.html` (the first one, Supabase's "Confirm sign up") and `sign-in.html` ("Magic link or OTP"). Their logo is `images/email-logo.png` (made from the site's logo, transparent PNG) | Edit the file, then paste it again into Supabase (see "Setting up accounts") |
+| `supabase/search-log.sql` | The anonymous search log: the `search_log` table (one row per search on the live site, nothing about who) and ready-made views (top city pairs, destinations, searches per day...) | Run once; read the views in the dashboard ("The anonymous search log" below) |
 | `supabase/alerts.sql`, `supabase/functions/price-alerts/index.ts` | Price alerts: the `price_alerts` table (each person sees only their own, at most 5) and the function that checks them every morning and emails through Resend | Setup: "Setting up price alerts" below. In the function: `PER_RUN`, `MAX_MATCHES`, the email's words in `emailHtml` / `emailText` |
 | `supabase/accounts.sql` | One-time SQL for the accounts: the `saved_trips` and `profiles` tables, the rules that let each person see only their own rows, and `delete_my_account()` | Run once (see "Setting up accounts") |
 | `geo.js` | The flat world map: real countries and borders (free Natural Earth data via the `world-atlas` package, drawn with the small `d3-geo` and `topojson-client` libraries loaded in `index.html` from a CDN). It is a Mercator map, as on Google Maps: it repeats left and right, and `app.js` (section 8, `keepInView`) stops it at the far north and south, so it always fills the screen | Rarely needs changes. How far north and south it goes: `MAP_TOP` / `MAP_BOTTOM` in `app.js`. The map colours are `--map-sea`, `--map-land`, `--map-borders`, `--map-grid` in `styles.css` |
@@ -364,6 +365,25 @@ Good to know: an Anywhere search gives each place's cheapest dates in the
 coming 4 months, so with a narrower choice of months a place whose cheapest
 dates fall outside them is left out (a later improvement: let the search take
 a window of dates). The prices are the same remembered prices as on the site.
+
+## The anonymous search log
+
+Every search made on halfwaytrips.com adds one row to the `search_log` table
+(written by the `search-flights` function, after it has answered): the
+airports, how many people, where to (or Anywhere), the kind of stay, the dates
+and how far ahead, how many trips it found, the cheapest place. Never who: no
+IP address, no account, and the time is rounded to the hour. Searches on your
+computer and the price alerts' morning checks are not counted (only requests
+from the site itself, by their Origin header); the automatic re-runs with a
+wider gap are marked `why = wider` and left out of the views.
+
+To set it up: SQL Editor → run `supabase/search-log.sql`, then paste
+`supabase/functions/search-flights/index.ts` into the function again (Edge
+Functions → search-flights → Code → Deploy). To read it: Table Editor (or
+SQL Editor, `select * from …`) — `search_overview` (everything in one row),
+`search_top_pairs`, `search_top_destinations`, `search_top_meeting_places`,
+`search_daily`, `search_stays`, `search_group_sizes`, `search_lead_time`.
+Nobody can read it through the website's keys.
 
 ## Visitor statistics (Umami)
 

@@ -730,11 +730,15 @@ function showProgressText(text, { hold = false } = {}) {
 }
 
 // Calls the Edge Function and returns { results, currency, origins, debug }.
-async function callSearchFunction(origins, params) {
+// `why`: what started it (bar, gap, stay, currency, retry, suggest, place, or
+// "wider" for the automatic re-runs with a bigger gap) — only for the
+// anonymous search log (supabase/search-log.sql), which counts searches.
+async function callSearchFunction(origins, params, why = "") {
   const query = new URLSearchParams({
     origins: origins.map((o) => o.code).join(","),
     counts: origins.map((o) => o.count).join(","),
     ...params,
+    ...(why ? { why } : {}),
   });
   const response = await fetch(`${SEARCH_FUNCTION_URL}?${query}`, {
     // Supabase requires these on every call to an Edge Function.
@@ -911,7 +915,7 @@ async function runSearch(origins, params, { reveal = false, source = "bar" } = {
   if (reveal) revealResults();
 
   try {
-    let json = await callSearchFunction(origins, params);
+    let json = await callSearchFunction(origins, params, source);
     if (thisSearch !== searchCounter) return;
 
     // Nothing only because nobody lands close enough together? Allow a bigger
@@ -924,7 +928,7 @@ async function runSearch(origins, params, { reveal = false, source = "bar" } = {
       state.lastSearch = { origins, params };
       state.maxGapHours = next;
       renderGapBar();
-      json = await callSearchFunction(origins, params);
+      json = await callSearchFunction(origins, params, "wider"); // (the search log doesn't count these twice)
       if (thisSearch !== searchCounter) return;
     }
     if (state.maxGapHours !== startGap) state.widenedFrom = startGap;
@@ -2078,7 +2082,7 @@ async function loadPlaceDates() {
   Object.assign(view, { answer: null, loading: true, error: null, window: null });
   renderPlacePage();
   try {
-    const json = await callSearchFunction(state.lastSearch.origins, placeParams(view.place.destination, view.stay));
+    const json = await callSearchFunction(state.lastSearch.origins, placeParams(view.place.destination, view.stay), "place");
     if (thisLoad !== placeCounter || placeView !== view) return;
     if (!json.windows.every((w) => Array.isArray(w.each))) console.warn("The deployed search-flights function sends no prices per traveller yet — redeploy supabase/functions/search-flights/index.ts.");
     view.answer = json;
