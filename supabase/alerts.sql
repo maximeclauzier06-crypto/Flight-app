@@ -32,7 +32,8 @@ create table if not exists public.price_alerts (
   max_gap_hours int not null default 3 check (max_gap_hours between 0 and 12), -- 0 = no limit
   direct_only boolean not null default false,
   frequency text not null default 'daily' check (frequency in ('daily', 'weekly')),
-  active boolean not null default true,                       -- false = paused
+  email_me boolean not null default true,                     -- false = no emails: only the Account page shows what we find
+  active boolean not null default true,                       -- false = paused (not checked at all)
   token uuid not null default gen_random_uuid(),              -- for the email's "Pause it" / "Stop this alert" links
 
   -- What the last check found (written by the price-alerts function)
@@ -45,6 +46,9 @@ create table if not exists public.price_alerts (
   emailed_total numeric,
   last_error text
 );
+-- Added 2026-11-23: emails on or off for each alert. (Already set up before?
+-- Running just this line adds it.)
+alter table public.price_alerts add column if not exists email_me boolean not null default true;
 create index if not exists price_alerts_user on public.price_alerts (user_id, created_at);
 create index if not exists price_alerts_due on public.price_alerts (active, checked_at);
 

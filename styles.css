@@ -1056,6 +1056,8 @@ body:has(.home-more) .page-footer { margin-top: 0; }
 .af-check { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; font-weight: 700; line-height: 1.4; }
 .af-check + .af-check { margin-top: 8px; }
 .af-check input { flex: none; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+.af-often { margin: 8px 0 0 26px; }
+.af-often.is-off { opacity: 0.45; }
 .af-error { margin: 6px 0 10px; padding: 10px 14px; border-radius: 12px; background: var(--tag-bg); color: var(--accent); font-size: 14px; font-weight: 700; }
 .af-submit { width: 100%; justify-content: center; margin-top: 6px; border: 0; cursor: pointer; font-family: inherit; }
 .af-submit:disabled { opacity: 0.6; cursor: default; }
@@ -1082,7 +1084,10 @@ body:has(.home-more) .page-footer { margin-top: 0; }
 .acc-alert-near b { color: var(--accent); }
 .acc-alert-problem { margin-top: 8px; color: var(--soft); font-size: 12.5px; font-weight: 700; }
 .acc-alert-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--soft); font-size: 13px; font-weight: 700; }
-.acc-alert-actions { display: flex; gap: 16px; }
+.acc-alert-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+/* "Email me" on each card: that alert's emails on or off */
+.acc-alert-email { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-size: 13px; font-weight: 800; cursor: pointer; }
+.acc-alert-email input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
 .acc-alert-actions .acc-link-btn { font-size: 13px; }
 .acc-empty { grid-column: 1 / -1; color: var(--soft); }
 .acc-danger { border: 1.5px solid var(--accent); border-radius: 999px; padding: 9px 18px; cursor: pointer; background: #fff; color: var(--accent); font: inherit; font-size: 14px; font-weight: 800; }

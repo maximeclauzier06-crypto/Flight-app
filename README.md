@@ -75,7 +75,7 @@ The page talks to the Supabase function below, so you need internet.
 
 The live site is published by GitHub Pages from the `main` branch: every push
 updates it within a few minutes. Browsers may keep a file for 10 minutes, so
-`index.html` links our files with a version (`styles.css?v=2026-11-21.4`): change
+`index.html` links our files with a version (`styles.css?v=2026-11-23.1`): change
 that date in all its links (and in the other pages') whenever `styles.css`, `auth.js`, `geo.js` or `app.js`
 change, so nobody gets the new page with an old stylesheet. The `CNAME` file holds the domain
 (`halfwaytrips.com`, bought separately); its DNS points to GitHub Pages.
@@ -325,11 +325,15 @@ most they'd pay in total). Every morning the `price-alerts` function checks
 each alert with the same search as the site (it asks `search-flights`) and
 emails the person through Resend when a trip is under their price — at most
 once a day, and only when the trip is new or cheaper than in the last email
-("once a week": at most one email a week). Right after an alert is made or
+("once a week": at most one email a week); each alert has an **Email me**
+switch (off: it is still checked and its card shows what we find, but no
+emails — the inbox's own Unsubscribe button turns it off too). Right after an alert is made or
 changed, it is checked once straight away. Do this once:
 
 1. **The table:** SQL Editor → New query → paste all of `supabase/alerts.sql`
-   → Run.
+   → Run. (Set up before 23 November 2026? Run just its `alter table …
+   add column if not exists email_me` line — the email switch — and paste the
+   function in again, step 2.)
 2. **The function:** Edge Functions → Deploy a new function → Via Editor →
    name it `price-alerts` → paste `supabase/functions/price-alerts/index.ts`
    → Deploy. Then, in that function's settings, turn **off** "Verify JWT"
@@ -347,7 +351,9 @@ changed, it is checked once straight away. Do this once:
    name `price-alerts`, schedule `*/10 5-9 * * *` (every 10 minutes from
    05:00 to 09:59 UTC — 06:00 to 10:59 in Sweden in winter), type
    "Supabase Edge Function", method POST, function `price-alerts`, a header
-   `x-alerts-secret` with the same secret, body `{"action":"run"}`. Each run
+   `x-alerts-secret` with the same secret, body `{"action":"run"}`. (The timeout can stay
+   as it is: the function answers at once and finishes the checks in the
+   background.) Each run
    checks up to 4 alerts (`PER_RUN`), so the 30 runs cover about 120 alerts
    every morning; for more, run it more often or raise `PER_RUN`.
 5. **Try it:** make an alert on the Account page with a generous price: its

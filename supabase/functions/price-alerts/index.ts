@@ -17,9 +17,12 @@
 //   { action: "check", id }      check one alert now (right after it's made or
 //                                changed on the Account page). Needs that
 //                                person's sign-in token (Authorization header).
-//   { action: "pause", id, token }  the email's "Pause it" and "Stop this alert"
-//   { action: "stop", id, token }   links (and the inbox's own Unsubscribe
-//                                button): no sign-in, the alert's own token.
+//   { action: "mute", id, token }   the email's "Turn off these emails" link (and
+//                                the inbox's own Unsubscribe button): the alert
+//                                stays, without emails. No sign-in: the alert's
+//                                own token says it's theirs.
+//   { action: "stop", id, token }   the email's "Stop this alert" link: deletes it.
+//   { action: "pause", id, token }  (pauses it: no checks, no emails)
 //
 // Setup (README, "Setting up price alerts"): deploy this function with "Verify
 // JWT" OFF (the email links and the inbox's Unsubscribe button come without a
@@ -55,6 +58,7 @@ type Alert = {
   stay: "weekend" | "long" | "week" | "nights"; nights: number;
   month_from: string; month_to: string; max_total: number; currency: string;
   max_gap_hours: number; direct_only: boolean; frequency: "daily" | "weekly";
+  email_me?: boolean; // false: no emails, only the Account page shows what we find
   active: boolean; token: string;
   checked_at: string | null; emailed_at: string | null; emailed_sig: string | null; emailed_total: number | null;
 };
@@ -183,7 +187,7 @@ async function checkAlert(a: Alert) {
       matches: matches.slice(0, MAX_MATCHES),
       match_count: matches.length,
     });
-    if (a.active && shouldEmail(a, matches[0], now)) {
+    if (a.active && a.email_me !== false && shouldEmail(a, matches[0], now)) {
       const to = await emailOf(a.user_id);
       if (!to) throw new Error("no email address for this account");
       await sendAlertEmail(a, matches.slice(0, MAX_MATCHES), to);
@@ -230,8 +234,8 @@ function tripLink(a: Alert, m: Match): string {
   q.set("go", "1");
   return `${SITE}/?${q}`.replace(/%3A/gi, ":");
 }
-const actionLink = (a: Alert, action: "pause" | "stop") => `${SITE}/account.html?alert=${a.id}&t=${a.token}&do=${action}`;
-const oneClickStop = (a: Alert) => `${SUPABASE_URL}/functions/v1/price-alerts?action=stop&id=${a.id}&t=${a.token}`;
+const actionLink = (a: Alert, action: "mute" | "stop") => `${SITE}/account.html?alert=${a.id}&t=${a.token}&do=${action}`;
+const oneClickMute = (a: Alert) => `${SUPABASE_URL}/functions/v1/price-alerts?action=mute&id=${a.id}&t=${a.token}`;
 
 function emailHtml(a: Alert, matches: Match[]): string {
   const [best, ...more] = matches;
@@ -284,7 +288,7 @@ function emailHtml(a: Alert, matches: Match[]): string {
           <tr>
             <td style="padding:20px 8px 0; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:1.6; color:#6A5E56;">
               <p style="margin:0 0 8px;"><b style="color:#2A1D16;">Your alert:</b> ${esc(ruleWords(a))}.</p>
-              <p style="margin:0 0 12px;"><a href="${SITE}/account.html" style="color:#A8461C; font-weight:bold;">Change it</a> · <a href="${esc(actionLink(a, "pause"))}" style="color:#A8461C; font-weight:bold;">Pause it</a> · <a href="${esc(actionLink(a, "stop"))}" style="color:#A8461C; font-weight:bold;">Stop this alert</a></p>
+              <p style="margin:0 0 12px;"><a href="${SITE}/account.html" style="color:#A8461C; font-weight:bold;">Change it</a> · <a href="${esc(actionLink(a, "mute"))}" style="color:#A8461C; font-weight:bold;">Turn off these emails</a> · <a href="${esc(actionLink(a, "stop"))}" style="color:#A8461C; font-weight:bold;">Stop this alert</a></p>
               <p style="margin:0;">You get this because you made this price alert on <a href="${SITE}" style="color:#A8461C; font-weight:bold; text-decoration:none;">halfwaytrips.com</a>. ${a.frequency === "weekly" ? "At most one email a week for it." : "At most one email a day for it."}</p>
             </td>
           </tr>
@@ -309,7 +313,7 @@ function emailText(a: Alert, matches: Match[]): string {
     "",
     `Your alert: ${ruleWords(a)}.`,
     `Change it: ${SITE}/account.html`,
-    `Pause it: ${actionLink(a, "pause")}`,
+    `Turn off these emails: ${actionLink(a, "mute")}`,
     `Stop this alert: ${actionLink(a, "stop")}`,
   ].join("\n");
 }
@@ -327,8 +331,8 @@ async function sendAlertEmail(a: Alert, matches: Match[], to: string) {
       subject: `${best.name} for ${price(best.total, a.currency)} — your ${stayWords(a)} alert`,
       html: emailHtml(a, matches),
       text: emailText(a, matches),
-      // The inbox's own "Unsubscribe" button: one click stops this alert.
-      headers: { "List-Unsubscribe": `<${oneClickStop(a)}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+      // The inbox's own "Unsubscribe" button: one click turns this alert's emails off.
+      headers: { "List-Unsubscribe": `<${oneClickMute(a)}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
     }),
   });
   if (!response.ok) throw new Error(`Resend ${response.status}: ${(await response.text()).slice(0, 160)}`);
@@ -363,12 +367,12 @@ async function checkOne(id: string, authorization: string) {
   return answer({ alert: await checkAlert(a) });
 }
 
-// "pause" / "stop" from an email: the alert's id and its own token.
-async function byToken(action: "pause" | "stop", id: string, token: string) {
+// "mute" / "stop" (/ "pause") from an email: the alert's id and its own token.
+async function byToken(action: "mute" | "pause" | "stop", id: string, token: string) {
   const where = `price_alerts?id=eq.${encodeURIComponent(id)}&token=eq.${encodeURIComponent(token)}`;
   const rows = action === "stop"
     ? await db(where, { method: "DELETE", prefer: "return=representation" })
-    : await db(where, { method: "PATCH", body: { active: false }, prefer: "return=representation" });
+    : await db(where, { method: "PATCH", body: action === "mute" ? { email_me: false } : { active: false }, prefer: "return=representation" });
   return rows?.length ? answer({ ok: true, action }) : answer({ error: "This alert was already stopped, or the link is old." }, 404);
 }
 
@@ -386,7 +390,16 @@ Deno.serve(async (req) => {
     if (action === "run") {
       const secret = Deno.env.get("ALERTS_CRON_SECRET");
       if (!secret || req.headers.get("x-alerts-secret") !== secret) return answer({ error: "Not allowed" }, 401);
-      return answer(await runDue());
+      // Cron only waits a few seconds for an answer, and the checks take up to
+      // ~2 minutes: answer at once, and let Supabase finish them in the background.
+      const job = runDue().catch((error) => console.error("price-alerts run:", error));
+      // deno-lint-ignore no-explicit-any
+      const runtime = (globalThis as any).EdgeRuntime;
+      if (runtime?.waitUntil) {
+        runtime.waitUntil(job);
+        return answer({ started: true }, 202);
+      }
+      return answer(await job);
     }
     if (action === "check") {
       const id = get("id");
@@ -394,13 +407,13 @@ Deno.serve(async (req) => {
       if (!isId(id) || !authorization.startsWith("Bearer ")) return answer({ error: "Give an alert id, and sign in." }, 400);
       return await checkOne(id, authorization);
     }
-    if (action === "pause" || action === "stop") {
+    if (action === "mute" || action === "pause" || action === "stop") {
       const id = get("id");
       const token = get("token") || get("t");
       if (!isId(id) || !isId(token)) return answer({ error: "This link isn't complete." }, 400);
       return await byToken(action, id, token);
     }
-    return answer({ error: 'action must be "run", "check", "pause" or "stop"' }, 400);
+    return answer({ error: 'action must be "run", "check", "mute", "pause" or "stop"' }, 400);
   } catch (error) {
     return answer({ error: String(error instanceof Error ? error.message : error) }, 500);
   }

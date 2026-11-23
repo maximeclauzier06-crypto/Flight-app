@@ -17,7 +17,7 @@
        early so the words don't change shape just after the page appears -->
   <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2026-11-21.4">
+  <link rel="stylesheet" href="styles.css?v=2026-11-23.1">
   <!-- Visitor statistics (Umami Cloud), as on the home page: no cookies, nothing personal.
        data-exclude-hash: the sign-in link comes back with the session after "#", never counted. -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="fbf0c8dd-831c-4101-b31c-093ba8cb714a" data-domains="halfwaytrips.com,www.halfwaytrips.com" data-exclude-hash="true"></script>
@@ -155,9 +155,14 @@
           </div>
 
           <div class="af-field">
-            <div class="af-label"><span class="af-n">7</span>Email me</div>
-            <label class="af-check"><input type="radio" name="af-often" value="daily" checked> As soon as a trip matches (at most one email a day)</label>
-            <label class="af-check"><input type="radio" name="af-often" value="weekly"> Once a week, with the best ones</label>
+            <div class="af-label"><span class="af-n">7</span>Emails</div>
+            <label class="af-check"><input type="checkbox" id="af-email" checked> Email me when a trip matches</label>
+            <!-- (emails off: the alert is still checked every morning, and its card here shows what we find) -->
+            <div class="af-often" id="af-often">
+              <label class="af-check"><input type="radio" name="af-often" value="daily" checked> As soon as a trip matches (at most one email a day)</label>
+              <label class="af-check"><input type="radio" name="af-often" value="weekly"> Once a week, with the best ones</label>
+            </div>
+            <div class="af-hint" id="af-email-hint" hidden>No emails: you'll see what we find here, on your Account page.</div>
           </div>
 
           <p class="af-error" id="af-error" role="alert" hidden></p>
@@ -258,7 +263,7 @@
     <p class="footer-inner footer-small"><span>Booking links are affiliate links: if you book through one we may earn a small commission, at no extra cost to you.</span><span>© 2026 Halfway Trips</span></p>
   </footer>
 
-  <script src="auth.js?v=2026-11-21.4"></script>
-  <script src="account.js?v=2026-11-21.4"></script>
+  <script src="auth.js?v=2026-11-23.1"></script>
+  <script src="account.js?v=2026-11-23.1"></script>
 </body>
 </html>

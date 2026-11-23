@@ -588,6 +588,7 @@ function resetAlertForm() {
   $("af-gap").checked = true;
   $("af-direct").checked = false;
   document.querySelector('input[name="af-often"][value="daily"]').checked = true;
+  setEmails(true);
   if (latest[0]) fillFromSearch(latest[0], { quiet: true });
   updateFormWords();
 }
@@ -641,6 +642,7 @@ function fillFromAlert(a) {
   $("af-gap").checked = a.max_gap_hours > 0;
   $("af-direct").checked = a.direct_only;
   document.querySelector(`input[name="af-often"][value="${a.frequency}"]`).checked = true;
+  setEmails(a.email_me !== false);
   updateFormWords();
   openForm();
 }
@@ -658,6 +660,15 @@ $("af-cancel").addEventListener("click", () => {
   resetAlertForm();
   $("acc-new").classList.remove("is-open");
 });
+
+// "Email me when a trip matches": off, the "how often" choice greys out
+function setEmails(on) {
+  $("af-email").checked = on;
+  $("af-often").classList.toggle("is-off", !on);
+  $("af-often").querySelectorAll("input").forEach((input) => (input.disabled = !on));
+  $("af-email-hint").hidden = on;
+}
+$("af-email").addEventListener("change", () => setEmails($("af-email").checked));
 
 // The form → a row for the database (or the reason it can't be one)
 function alertFromForm() {
@@ -687,6 +698,7 @@ function alertFromForm() {
     max_gap_hours: $("af-gap").checked ? 3 : 0,
     direct_only: $("af-direct").checked,
     frequency: document.querySelector('input[name="af-often"]:checked').value,
+    email_me: $("af-email").checked,
   };
 }
 
@@ -712,7 +724,13 @@ $("alert-form").addEventListener("submit", async (event) => {
       [saved] = await htAuth.rest(`price_alerts?id=eq.${encodeURIComponent(editing)}`, { method: "PATCH", body: { ...row, ...FRESH }, prefer: "return=representation" });
       alerts = alerts.map((a) => (a.id === saved.id ? saved : a));
     } else {
-      [saved] = await htAuth.rest("price_alerts", { method: "POST", body: row, prefer: "return=representation" });
+      [saved] = await htAuth.rest("price_alerts", { method: "POST", body: row, prefer: "return=representation" })
+        .catch((error) => {
+          // (the database doesn't know email_me yet — supabase/alerts.sql: save it without, emails on)
+          if (!/email_me/.test(error.message)) throw error;
+          const { email_me: _, ...older } = row;
+          return htAuth.rest("price_alerts", { method: "POST", body: older, prefer: "return=representation" });
+        });
       alerts.push(saved);
     }
     track(editing ? "alert-change" : "alert-create", { kind: row.destination ? "city" : "anywhere", to: row.destination ?? "anywhere", stay: row.stay, travellers: peopleOf(row.origins), currency: row.currency, direct: row.direct_only, often: row.frequency });
@@ -753,7 +771,7 @@ function checkedWords(a) {
   const when = a.checked_at.slice(0, 10) === today
     ? `today at ${TIME.format(new Date(a.checked_at))}`
     : MONTH_DAY.format(new Date(a.checked_at));
-  const emailed = a.emailed_at && a.emailed_at.slice(0, 10) === a.checked_at.slice(0, 10) ? " · we emailed you" : "";
+  const emailed = a.email_me === false ? " · emails off" : a.emailed_at && a.emailed_at.slice(0, 10) === a.checked_at.slice(0, 10) ? " · we emailed you" : "";
   return `Checked ${when}${emailed}`;
 }
 
@@ -779,7 +797,7 @@ function alertHtml(a) {
     `up to ${price(a.max_total, a.currency)} ${n === 2 ? "for both" : `for all ${n}`}`,
     a.max_gap_hours ? `everyone within ${a.max_gap_hours} h` : "",
     a.direct_only ? "direct flights only" : "",
-    a.frequency === "weekly" ? "one email a week" : "",
+    a.email_me === false ? "no emails" : a.frequency === "weekly" ? "one email a week" : "",
   ].filter(Boolean).join(" · ");
   const best = a.matches?.[0];
   let tag;
@@ -815,6 +833,7 @@ function alertHtml(a) {
       <div class="acc-alert-foot">
         <span>${a.active ? esc(checkedWords(a)) : "No emails while it's paused"}</span>
         <span class="acc-alert-actions">
+          <label class="acc-alert-email" title="Emails for this alert"><input type="checkbox" data-email${a.email_me !== false ? " checked" : ""}> Email me</label>
           <button type="button" class="acc-link-btn" data-do="edit">Edit</button>
           <button type="button" class="acc-link-btn" data-do="${a.active ? "pause" : "resume"}">${a.active ? "Pause" : "Turn on"}</button>
           <button type="button" class="acc-link-btn acc-remove" data-do="delete">Delete</button>
@@ -870,16 +889,39 @@ $("acc-alerts").addEventListener("click", async (event) => {
   }
 });
 
-// The email's "Pause it" / "Stop this alert" links: account.html?alert=ID&t=TOKEN&do=pause
+// "Email me" on a card: that alert's emails on or off (it's still checked every
+// morning, and its card shows what we find)
+$("acc-alerts").addEventListener("change", async (event) => {
+  const box = event.target.closest("input[data-email]");
+  if (!box) return;
+  const a = alerts.find((x) => x.id === box.closest("[data-alert]").dataset.alert);
+  if (!a) return;
+  box.disabled = true;
+  try {
+    const [saved] = await htAuth.rest(`price_alerts?id=eq.${encodeURIComponent(a.id)}`, { method: "PATCH", body: { email_me: box.checked }, prefer: "return=representation" });
+    alerts = alerts.map((x) => (x.id === a.id ? saved : x));
+    renderAlerts();
+  } catch (error) {
+    box.checked = !box.checked;
+    box.disabled = false;
+    showMessage(/email_me/.test(error.message) ? "Turning emails off needs one more step in the database (supabase/alerts.sql)." : error.message, true);
+  }
+});
+
+// The email's "Turn off these emails" / "Stop this alert" links: account.html?alert=ID&t=TOKEN&do=mute
 // (no sign-in needed: the alert's own token says it's yours)
 async function alertFromEmail() {
   const q = new URLSearchParams(location.search);
   const [id, token, action] = [q.get("alert"), q.get("t"), q.get("do")];
-  if (!id || !token || !["pause", "stop"].includes(action)) return;
+  if (!id || !token || !["mute", "pause", "stop"].includes(action)) return;
   history.replaceState(null, "", location.pathname + location.hash);
   try {
     await htAuth.fn("price-alerts", { action, id, token }, { anonymous: true });
-    showMessage(action === "stop" ? "Your price alert is stopped: no more emails for it." : "Your price alert is paused: no emails until you turn it on again here.");
+    showMessage({
+      mute: "Done: no more emails for this alert. It stays on your Account page — sign in to see what we find, or to turn its emails on again.",
+      stop: "Your price alert is stopped: no more emails for it.",
+      pause: "Your price alert is paused: no emails until you turn it on again here.",
+    }[action]);
     if (htAuth.user()) loadAlerts();
   } catch (error) {
     showMessage(error.message, true);
