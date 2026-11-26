@@ -701,14 +701,16 @@ button, input, select { font-family: inherit; }
 .tr-price { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.1; text-align: right; white-space: nowrap; }
 .tr-price small { display: block; color: var(--soft); font-family: var(--font-body); font-size: 11px; font-weight: 600; }
 .tr-legs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 8px 0 10px; }
+/* "TO KRAKÓW · Fri Dec 11" over the times (phones: on the left, see below) */
+.tr-what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
 .tr-label { color: var(--soft); font-size: 10.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; }
+.tr-date { color: var(--ink); font-size: 12px; font-weight: 800; }
 .tr-times { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-family: var(--font-display); font-size: 21px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.2px; white-space: nowrap; }
 .tr-times sup { color: var(--accent); font-size: 10px; font-weight: 800; } /* (+1: lands the next day) */
 .tr-line { position: relative; flex: 1; min-width: 14px; height: 1.5px; background: var(--pill-border); }
 .tr-line svg { position: absolute; left: 50%; top: 50%; padding: 0 2px; transform: translate(-50%, -50%); color: var(--soft); background: var(--tint-strong); }
 .tr-codes { display: flex; justify-content: space-between; margin-top: 1px; color: var(--soft); font-size: 10px; font-weight: 800; letter-spacing: 0.6px; }
 .tr-times, .tr-codes { max-width: 250px; } /* (wide screens: the line between the times stays short) */
-.tr-day { margin-top: 3px; font-weight: 700; }
 .tr-note { margin: -2px 0 8px; color: var(--soft); font-size: 12px; }
 .tr-meta { color: var(--soft); font-size: 12px; font-weight: 600; }
 .tr-bottom .book-btn { padding: 7px 18px; }
@@ -1334,8 +1336,17 @@ body:has(.home-more) .page-footer { margin-top: 0; }
   .trip-page .tp-card h3 { font-size: 17px; }
   .trip-page .tp-card .tp-sub { margin-bottom: 8px; font-size: 12px; }
   .tp-row { padding: 10px 12px; }
-  .tr-legs { gap: 12px; margin: 4px 0 6px; }
-  .tr-times { font-size: 17px; }
+  /* the two flights one above the other, a thin line between: "To Kraków /
+     Fri Dec 11" on the left, the times on the right (template 2, chosen
+     2026-11-26) */
+  .tr-legs { display: block; margin: 6px 0 8px; }
+  .tr-leg { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 12px; padding: 9px 0; }
+  .tr-leg + .tr-leg { border-top: 1px solid var(--line); }
+  .tr-what { display: block; line-height: 1.25; }
+  .tr-what .tr-label { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  .tr-date { display: block; font-size: 13.5px; }
+  .tr-times, .tr-codes { max-width: none; }
+  .tr-times { margin-top: 0; font-size: 18px; }
   .tr-price { font-size: 18px; }
   .tr-bottom .book-btn { padding: 6px 16px; }
   .tp-fine { font-size: 11px; }

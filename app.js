@@ -1891,17 +1891,24 @@ function tripFlightHtml(leg, i, n, t) {
   const home = info.code ?? leg.origin;
   const stops = `<span class="${leg.transfers === 0 ? "direct" : ""}">${stopsLabel(leg.transfers)}</span>`;
   // "Out · Sat Dec 5" over "15:00 ✈ 18:43" over "STO  PMI"
+  // Each flight: what it is and its date ("To Kraków", "Fri Dec 11"), then
+  // "17:05 ✈ 19:00" with the airports under it. (Phones: one flight per line,
+  // the words on the left; wider screens: the two side by side — styles.css.)
+  const what = (label, dateIso) => `<div class="tr-what"><span class="tr-label">${label}</span><span class="tr-date">${dayLabel(dateIso.slice(0, 10))}</span></div>`;
   const flight = (label, fromIso, toIso, a, b) => `
         <div class="tr-leg">
-          <div class="tr-label">${label} · ${dayLabel(fromIso.slice(0, 10))}</div>
-          <div class="tr-times"><span>${hhmm(fromIso)}</span><span class="tr-line">${PLANE_RIGHT}</span><span>${hhmm(toIso)}${dayShiftMarker(fromIso, toIso)}</span></div>
-          <div class="tr-codes"><span>${esc(a)}</span><span>${esc(b)}</span></div>
+          ${what(label, fromIso)}
+          <div class="tr-when">
+            <div class="tr-times"><span>${hhmm(fromIso)}</span><span class="tr-line">${PLANE_RIGHT}</span><span>${hhmm(toIso)}${dayShiftMarker(fromIso, toIso)}</span></div>
+            <div class="tr-codes"><span>${esc(a)}</span><span>${esc(b)}</span></div>
+          </div>
         </div>`;
+  const there = `To ${esc(t.name)}`;
   const legs = leg.timesKnown
-    ? `<div class="tr-legs">${flight("Out", leg.outDepart, leg.outArrive, home, t.code)}${flight("Back", leg.retDepart, leg.retArrive, t.code, home)}</div>`
+    ? `<div class="tr-legs">${flight(there, leg.outDepart, leg.outArrive, home, t.code)}${flight("Back home", leg.retDepart, leg.retArrive, t.code, home)}</div>`
     : `<div class="tr-legs">
-        <div class="tr-leg"><div class="tr-label">Out</div><div class="tr-day">${dayLabel(departDate)}</div></div>
-        <div class="tr-leg"><div class="tr-label">Back</div><div class="tr-day">${dayLabel(returnDate)}</div></div>
+        <div class="tr-leg">${what(there, departDate)}</div>
+        <div class="tr-leg">${what("Back home", returnDate)}</div>
       </div>
       <div class="tr-note">Flight times aren't known for this fare</div>`;
   const price = leg.count > 1
