@@ -172,6 +172,8 @@ function describeSuggestion(item) {
 // Wires one text input to a dropdown of live suggestions. Picking one stores
 // its exact code (and position, for the map) on the input itself.
 // `onChange` runs when a place is picked, or when typing cancels the choice.
+const TOUCH_SCREEN = matchMedia("(pointer: coarse)"); // phones and tablets (a finger, not a mouse)
+
 function setupAutocomplete(input, list, onChange = () => {}) {
   let items = [];
   let activeIndex = -1;
@@ -207,6 +209,9 @@ function setupAutocomplete(input, list, onChange = () => {}) {
     input.dataset.lon = item.coordinates?.lon ?? "";
     close();
     onChange();
+    // On a phone: the place is chosen, so the keyboard goes away by itself
+    // (otherwise it stays up over the page). Computers keep the focus.
+    if (TOUCH_SCREEN.matches) input.blur();
   }
 
   const debouncedSearch = debounce((term) => {

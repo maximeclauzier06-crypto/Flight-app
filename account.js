@@ -440,6 +440,8 @@ function withSuggestions(input, list) {
     input.dataset.label = item.type === "airport" ? item.city_name || item.name : item.name;
     close();
     updateFormWords();
+    // (on a phone, the place is chosen: let the keyboard go away)
+    if (matchMedia("(pointer: coarse)").matches) input.blur();
   };
   const show = () => {
     list.innerHTML = items.map((item, i) => `<li role="option" class="${i === active ? "active" : ""}"><span class="code">${esc(item.code)}</span> — <span class="detail">${esc(describePlace(item))}</span></li>`).join("");
