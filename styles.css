@@ -649,7 +649,27 @@ button, input, select { font-family: inherit; }
 /* "← Back to results" on the left, "♡ Save" on the right (app.js, section 9) */
 .tp-topbar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .save-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-left: auto; }
-.tp-actions { display: flex; gap: 8px; } /* "Share" and "♡ Save" side by side */
+.tp-actions { position: relative; display: flex; gap: 8px; } /* "Share" and "♡ Save" side by side */
+/* Computers: "Share" opens this small menu under it (app.js openShareMenu) */
+.share-menu {
+  position: absolute; z-index: 30; top: calc(100% + 8px); right: 0; width: 244px; padding: 6px;
+  border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 18px 40px rgba(var(--shadow), 0.22);
+}
+.sm-list { display: grid; }
+.sm-list > a, .sm-list > button {
+  display: flex; align-items: center; gap: 11px; padding: 9px 10px; border: 0; border-radius: 10px;
+  background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer;
+}
+.sm-list > a:hover, .sm-list > button:hover, .sm-list > a:focus-visible, .sm-list > button:focus-visible { opacity: 1; background: var(--tint); outline: none; }
+.sm-icon { flex: none; color: var(--soft); }
+.sm-icon-whatsapp { color: #25A35A; }
+.sm-icon-email { color: var(--accent); }
+.sm-icon-phone { color: var(--ink); }
+.share-menu .share-link { width: 100%; box-sizing: border-box; margin: 4px 0; }
+.sm-qr { display: grid; justify-items: center; gap: 8px; padding: 10px 8px 8px; text-align: center; }
+.sm-qr-code { display: grid; place-items: center; width: 184px; min-height: 184px; color: var(--soft); font-size: 13px; }
+.sm-qr-code svg { display: block; width: 184px; height: 184px; }
+.sm-qr p { margin: 0; color: var(--soft); font-size: 12.5px; line-height: 1.45; }
 .share-link { display: block; width: 260px; max-width: 100%; margin-top: 4px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; }
 .save-btn {
   display: inline-flex; align-items: center; gap: 7px; border: 1.5px solid var(--pill-border); border-radius: 999px; padding: 7px 15px; cursor: pointer;

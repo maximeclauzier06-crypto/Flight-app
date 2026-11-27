@@ -2872,7 +2872,7 @@ function pageActionsHtml() {
   const on = isSaved();
   return `<span class="save-wrap">
     <span class="tp-actions">
-      <button type="button" class="save-btn share-btn" id="share-btn">${SHARE_ICON}<span>Share</span></button>
+      <button type="button" class="save-btn share-btn" id="share-btn" aria-haspopup="menu" aria-expanded="false">${SHARE_ICON}<span>Share</span></button>
       <button type="button" class="save-btn${on ? " is-saved" : ""}" id="save-btn" aria-pressed="${on}">${HEART}<span>${on ? "Saved" : "Save"}</span></button>
     </span>
     <span class="save-note" id="save-note" hidden></span>
@@ -2935,9 +2935,8 @@ tripPageEl.addEventListener("click", async (event) => {
 
 // "Share" (no account needed): a link to this trip — the same kind of link as
 // a saved trip's — so whoever opens it gets the same page, with today's
-// prices, in their own currency. On phones (and most computers) the device's
-// own share menu opens: WhatsApp, Messenger, Messages, email...; elsewhere the
-// link is copied.
+// prices, in their own currency. On phones the device's own share menu opens
+// (WhatsApp, Messenger, Messages...); on computers, our small menu below.
 
 function shareLink(row) {
   const q = new URLSearchParams();
@@ -2962,34 +2961,150 @@ function shareWords(row) {
     : `Meet in ${row.destination_name}? Cheap flights from ${from} — let's pick the dates.`;
 }
 
+// Phones and tablets: their own share menu (WhatsApp, Messenger, Messages...).
+// Computers: our small menu under the button — Copy link, WhatsApp, Email,
+// "Open on your phone" (a QR code to scan) and More… (the computer's own share
+// window, where there is one).
+const SHARE_ICON_PATHS = {
+  copy: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>',
+  whatsapp: '<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"></path>',
+  email: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path>',
+  phone: '<rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path>',
+  more: '<circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle>',
+}; // (Feather icons, MIT)
+const shareIcon = (name) => `<svg class="sm-icon sm-icon-${name}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SHARE_ICON_PATHS[name]}</svg>`;
+const QR_LIBRARY = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"; // (MIT; loaded only when a QR code is asked for)
+
+let shareNow = null; // { row, url, text } of the open menu
+function closeShareMenu() {
+  $("share-menu")?.remove();
+  $("share-btn")?.setAttribute("aria-expanded", "false");
+  shareNow = null;
+}
+
+function openShareMenu(row, url, text) {
+  shareNow = { row, url, text };
+  const subject = row.kind === "trip" ? `Meet in ${row.destination_name}?` : `Meet in ${row.destination_name}? Let's pick the dates`;
+  const menu = document.createElement("div");
+  menu.className = "share-menu";
+  menu.id = "share-menu";
+  menu.innerHTML = `
+    <div class="sm-list" role="menu" aria-label="Share this trip">
+      <button type="button" role="menuitem" data-share="copy">${shareIcon("copy")}<span>Copy link</span></button>
+      <a role="menuitem" data-share="whatsapp" href="https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}" target="_blank" rel="noopener">${shareIcon("whatsapp")}<span>WhatsApp</span></a>
+      <a role="menuitem" data-share="email" href="mailto:?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(`${text}\n\n${url}`)}">${shareIcon("email")}<span>Email</span></a>
+      <button type="button" role="menuitem" data-share="qr">${shareIcon("phone")}<span>Open on your phone</span></button>
+      ${navigator.share ? `<button type="button" role="menuitem" data-share="more">${shareIcon("more")}<span>More…</span></button>` : ""}
+    </div>
+    <div class="sm-qr" hidden>
+      <div class="sm-qr-code" aria-label="QR code with the link to this trip"></div>
+      <p>Scan it with your phone's camera: this trip opens there.</p>
+      <button type="button" class="acc-link-btn" data-share="back">← Back</button>
+    </div>`;
+  $("share-btn").closest(".tp-actions").append(menu);
+  $("share-btn").setAttribute("aria-expanded", "true");
+  menu.querySelector("[role=menuitem]").focus();
+}
+
+// The QR code, drawn here from the link (the small library comes from jsDelivr the first time)
+let qrLibrary = null;
+function loadQrLibrary() {
+  qrLibrary ??= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = QR_LIBRARY;
+    script.onload = () => (window.qrcode ? resolve(window.qrcode) : reject(new Error("no qrcode")));
+    script.onerror = () => { qrLibrary = null; reject(new Error("couldn't load")); };
+    document.head.append(script);
+  });
+  return qrLibrary;
+}
+async function showShareQr(menu, url) {
+  menu.querySelector(".sm-list").hidden = true;
+  const panel = menu.querySelector(".sm-qr");
+  const box = panel.querySelector(".sm-qr-code");
+  panel.hidden = false;
+  box.textContent = "…";
+  try {
+    const qrcode = await loadQrLibrary();
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  } catch {
+    box.textContent = "The QR code couldn't load here — use Copy link instead.";
+  }
+  panel.querySelector("[data-share=back]").focus();
+}
+
 tripPageEl.addEventListener("click", async (event) => {
   if (!event.target.closest("#share-btn")) return;
   const row = rowToSave();
   if (!row) return;
-  const note = $("save-note");
   const url = shareLink(row);
   const text = shareWords(row);
-  note.hidden = true;
-  if (navigator.share) {
+  $("save-note").hidden = true;
+  if (TOUCH_SCREEN.matches && navigator.share) {
     try {
       await navigator.share({ title: `${row.destination_name} — Halfway Trips`, text, url });
       track("share", { kind: row.kind, to: row.destination, how: "menu" });
-      return;
-    } catch (error) {
-      if (error.name === "AbortError") return; // closed without sharing
-      // (any other trouble: copy the link instead, below)
+    } catch {
+      // closed without sharing
+    }
+    return;
+  }
+  if ($("share-menu")) closeShareMenu();
+  else openShareMenu(row, url, text);
+});
+
+// A choice in the menu
+tripPageEl.addEventListener("click", async (event) => {
+  const item = event.target.closest("[data-share]");
+  const menu = $("share-menu");
+  if (!item || !menu || !shareNow) return;
+  const { row, url, text } = shareNow;
+  const how = item.dataset.share;
+  const counted = () => track("share", { kind: row.kind, to: row.destination, how });
+  if (how === "copy") {
+    try {
+      await navigator.clipboard.writeText(`${text} ${url}`);
+      item.querySelector("span").textContent = "Copied ✓";
+      counted();
+      setTimeout(closeShareMenu, 1100);
+    } catch {
+      // (copying isn't allowed here: the link in a box, selected, to copy by hand)
+      item.outerHTML = `<input class="share-link" readonly value="${esc(url)}" aria-label="Link to this trip">`;
+      menu.querySelector(".share-link").select();
+    }
+  } else if (how === "whatsapp" || how === "email") {
+    counted();
+    setTimeout(closeShareMenu, 0); // (the link itself opens WhatsApp or your mail program)
+  } else if (how === "qr") {
+    counted();
+    showShareQr(menu, url);
+  } else if (how === "back") {
+    menu.querySelector(".sm-qr").hidden = true;
+    menu.querySelector(".sm-list").hidden = false;
+    menu.querySelector("[data-share=qr]").focus();
+  } else if (how === "more") {
+    closeShareMenu();
+    try {
+      await navigator.share({ title: `${row.destination_name} — Halfway Trips`, text, url });
+      counted();
+    } catch {
+      // closed without sharing
     }
   }
-  try {
-    await navigator.clipboard.writeText(`${text} ${url}`);
-    note.textContent = "Link copied — paste it into WhatsApp, Messenger or an email.";
-    track("share", { kind: row.kind, to: row.destination, how: "copy" });
-  } catch {
-    // (copying isn't allowed here: the link in a box, selected, to copy by hand)
-    note.innerHTML = `Copy this link: <input class="share-link" readonly value="${esc(url)}" aria-label="Link to this trip">`;
+});
+
+// The menu closes with a click elsewhere, or Escape
+document.addEventListener("click", (event) => {
+  if ($("share-menu") && !event.target.closest("#share-menu, #share-btn")) closeShareMenu();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && $("share-menu")) {
+    closeShareMenu();
+    $("share-btn")?.focus();
   }
-  note.hidden = false;
-  note.querySelector(".share-link")?.select();
 });
 
 // After a search from the bar (signed in): it goes to the top of your latest
