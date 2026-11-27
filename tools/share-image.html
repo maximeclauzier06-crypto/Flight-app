@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <!--
   The picture shown when someone shares a Halfway Trips link (WhatsApp,
-  Messenger, iMessage, Facebook, LinkedIn...): share.jpg, 1200 x 630.
+  Messenger, iMessage, Facebook, LinkedIn...): share-2.jpg, 1200 x 630.
   It's made from this page, in the site's banner style. To make it again
   after changing this file (Windows, with Microsoft Edge):
 
     "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 --screenshot=share.png tools/share-image.html
 
-  then save share.png as share.jpg (JPEG, about 85% quality, so it stays well
-  under WhatsApp's ~300 KB) at the top of the site, and rename it (share-2.jpg...)
-  in the og:image tags of every page: apps keep the old picture otherwise.
+  then save share.png as a JPEG (about 85% quality, so it stays well under
+  WhatsApp's ~300 KB) at the top of the site, under a new name each time (now
+  share-2.jpg, next share-3.jpg...), and use that name in the og:image tags of
+  every page: apps keep the old picture otherwise.
 -->
 <html lang="en">
 <head>
@@ -78,7 +79,7 @@
       Halfway Trips
     </div>
     <h1>Find where to meet in the middle</h1>
-    <p>Two cities, the same dates, the full price for both of you — cheapest first.</p>
+    <p>Your cities, the same dates, the full price for everyone — cheapest first.</p>
     <div class="url">halfwaytrips.com</div>
   </div>
 </body>

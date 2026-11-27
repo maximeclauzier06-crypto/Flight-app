@@ -1150,11 +1150,13 @@ body:has(.home-more) .page-footer { margin-top: 0; }
 .contact-card .cc-email { font-family: var(--font-display); font-size: 24px; font-weight: 600; }
 
 /* About: the story as a route — the words on the left, pictures in white
-   circles towards the right, joined by a dotted route that swings in wide
-   curves. The words follow the route: each chapter has an invisible shape on
-   its right (made by the page's little script, with shape-outside) that traces
-   the route and the circles, so the lines end along the curve. All of it on
-   the cream page instead of a white box. */
+   circles towards the right, joined by a dotted route in a gentle wave. Every
+   line starts at the same left edge; the right edge follows the route: each
+   chapter has an invisible shape on its right (made by the page's little
+   script, with shape-outside) that traces the route and the circles, so the
+   lines end along the curve and bend around each picture. Justified on
+   computers, so the edge shows the curve. All of it on the cream page
+   instead of a white box. */
 .page-hero.is-plain { padding-bottom: 48px; border-radius: 36px; box-shadow: 0 26px 50px rgba(var(--shadow), 0.28); } /* nothing joined under it */
 .ab-story { position: relative; width: min(1240px, calc(var(--content) - 32px)); margin: 56px auto 0; }
 .ab-route { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -1165,25 +1167,24 @@ body:has(.home-more) .page-footer { margin-top: 0; }
 .ab-intro { position: relative; max-width: 620px; margin: 0 0 24px; font-family: var(--font-display); font-size: 24px; font-weight: 500; line-height: 1.4; }
 .ab-ch { position: relative; display: flow-root; min-height: 340px; }
 .ab-shape { float: right; }
-.ab-shape-left { float: left; }
 .ab-text { position: relative; padding: 30px 0 30px; }
 .ab-kicker { display: inline-block; margin-bottom: 10px; border-radius: 999px; padding: 4px 12px; background: var(--tag-bg); font-size: 11px; font-weight: 800; letter-spacing: 1.2px; }
 .ab-text h2 { margin: 0 0 10px; font-family: var(--font-display); font-size: 30px; font-weight: 600; line-height: 1.15; letter-spacing: -0.4px; }
-.ab-text p { margin: 0 0 12px; font-size: 16px; line-height: 1.7; }
-.ab-pics { position: absolute; inset: 0; pointer-events: none; } /* (each picture a little low in its chapter, so the route coming down to it runs along the words) */
+.ab-text p { margin: 0 0 12px; font-size: 16px; line-height: 1.7; text-align: justify; hyphens: auto; }
+.ab-pics { position: absolute; inset: 0; pointer-events: none; } /* (each picture beside the middle of its chapter's words, so the lines bend around it) */
 .ab-pic {
-  position: absolute; top: 76%; left: calc(var(--x) * 100%); width: 176px; height: 176px; transform: translate(-50%, -50%);
+  position: absolute; top: 48%; left: calc(var(--x) * 100%); width: 176px; height: 176px; transform: translate(-50%, -50%);
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%; background: #fff; box-shadow: 0 18px 40px rgba(var(--shadow), 0.16);
 }
 .ab-pic svg { width: 74%; height: 74%; }
 /* Where each picture sits across the page (0 = left, 1 = right): towards the
-   right, each one to the side of the one before, so the route swings */
-.ab-pic.at-1 { --x: 0.84; width: 196px; height: 196px; }
-.ab-pic.at-2 { --x: 0.6; }
-.ab-pic.at-3 { --x: 0.86; }
-.ab-pic.at-4 { --x: 0.6; }
-.ab-pic.at-5 { --x: 0.84; }
+   right, each one a little to the side of the one before, so the route waves */
+.ab-pic.at-1 { --x: 0.78; width: 196px; height: 196px; }
+.ab-pic.at-2 { --x: 0.66; }
+.ab-pic.at-3 { --x: 0.78; }
+.ab-pic.at-4 { --x: 0.66; }
+.ab-pic.at-5 { --x: 0.78; }
 /* The drawings, in the site's colours */
 .ab-a { fill: var(--c0); }
 .ab-b { fill: var(--c1); }
@@ -1438,16 +1439,13 @@ body:has(.home-more) .page-footer { margin-top: 0; }
   .ab-intro { margin-bottom: 4px; font-size: 19px; }
   .ab-ch { min-height: 0; }
   .ab-text { padding: 26px 0 30px; }
-  .ab-pic, .ab-pic.at-1 { width: 80px; height: 80px; box-shadow: 0 10px 22px rgba(var(--shadow), 0.16); }
-  .ab-pic.at-1 { --x: 0.84; }
-  .ab-pic.at-2 { --x: 0.7; }
-  .ab-pic.at-3 { --x: 0.86; }
-  .ab-pic.at-4 { --x: 0.7; }
-  .ab-pic.at-5 { --x: 0.84; }
+  .ab-pic, .ab-pic.at-1 { top: 54%; width: 80px; height: 80px; box-shadow: 0 10px 22px rgba(var(--shadow), 0.16); }
+  .ab-pic.at-1, .ab-pic.at-3, .ab-pic.at-5 { --x: 0.86; }
+  .ab-pic.at-2, .ab-pic.at-4 { --x: 0.78; }
   .ab-pic svg { width: 80%; height: 80%; }
   .ab-route path { stroke-width: 3.5; stroke-dasharray: 0.1 8; }
   .ab-text h2 { font-size: 22px; }
-  .ab-text p { font-size: 15px; line-height: 1.6; }
+  .ab-text p { font-size: 15px; line-height: 1.6; text-align: left; } /* (narrow lines: justified would leave gaps) */
   .ab-values h2 { font-size: 23px; }
 
   /* The map: not under the list (nobody would scroll that far) — the "Map"

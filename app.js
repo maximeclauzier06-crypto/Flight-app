@@ -315,7 +315,8 @@ function refreshOrigins() {
   originsEl.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
   originsEl.classList.toggle("is-dense", originsEl.clientWidth / cols < 220); // narrow cells: a bit tighter
   cells.forEach((cell, i) => {
-    cell.querySelector("label").textContent = i === 0 ? "Your airport" : i === 1 ? "Their airport" : `Departure ${i + 1}`;
+    // Two people: "Your airport" and "Their airport". A group: "Airport 2", "Airport 3"...
+    cell.querySelector("label").textContent = i === 0 ? "Your airport" : n === 2 ? "Their airport" : `Airport ${i + 1}`;
     cell.querySelector(".origin-remove").hidden = i < 2;
     cell.style.setProperty("--who", `var(--c${i % 8})`); // same colour as in the table and on the map
     cell.classList.toggle("has-left", i % cols !== 0);
