@@ -997,6 +997,56 @@ body:has(.home-more) .page-footer { margin-top: 0; }
 }
 .btn:hover { opacity: 1; background: var(--action-hover); }
 
+/* ---------- City-pair pages (meet/, made by tools/city-pairs.mjs) ----------
+   "Brussels and Stockholm: where to meet halfway": two key numbers and the
+   live search on top (layout "Map first", chosen 2026-12-06), then the map,
+   as tall as the list beside it. Pointing at a city lights its row and its dot
+   and moves the two routes there (city-pairs.js). Phones: the live search
+   first, then the map and the list, the key numbers last. */
+.pp-flow { display: flex; flex-direction: column; }
+.pp-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); gap: 14px; margin: 0 0 18px; }
+.pp-fact { padding: 16px 18px; border-radius: 18px; background: var(--tint); }
+.pp-fact b { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.1; }
+.pp-fact span { color: var(--soft); font-size: 14px; }
+.pp-live { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px 16px 22px; border-radius: 18px; background: rgba(242, 179, 61, 0.22); }
+.pp-live b { display: block; font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.15; }
+.pp-live span { color: var(--soft); font-size: 14px; }
+.doc .pp-intro { margin: 0; }
+.pp-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
+.pp-map-box { position: relative; min-height: 460px; border-radius: 22px; overflow: hidden; background: var(--map-sea); }
+.pp-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pp-map .land { fill: var(--map-land); }
+.pp-map .borders { fill: none; stroke: var(--map-borders); stroke-width: 0.8; }
+.pp-map text { font-family: var(--font-body); font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: var(--map-land); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.pp-map .pin-n { fill: var(--action-ink); stroke: none; }
+.doc .pp-map a.pin { text-decoration: none; }
+.pp-map .pin { cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform 0.15s; }
+.pp-map .pin.on { transform: scale(1.35); }
+.pp-route { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.1 6; transition: d 0.25s ease; }
+.pp-route.c0 { stroke: var(--c0); }
+.pp-route.c1 { stroke: var(--c1); }
+.pp-home.c0 { fill: var(--c0); }
+.pp-home.c1 { fill: var(--c1); }
+.pp-meet { fill: var(--action); }
+.pp-meet-halo { fill: var(--action); opacity: 0.3; }
+.pp-list { margin: 0; padding: 0; list-style: none; }
+.doc .pp-list li { display: grid; grid-template-columns: 30px 1fr auto; gap: 2px 12px; align-items: baseline; margin: 0; padding: 12px 10px; border-bottom: 1px solid var(--line); transition: background 0.15s; }
+@media (hover: hover) { .doc .pp-list li.on { background: var(--row-hover); } }
+.pp-n { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--action); color: var(--action-ink); font-size: 12px; font-weight: 800; }
+.pp-list strong { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+.pp-list strong small { margin-left: 6px; color: var(--soft); font-family: var(--font-body); font-size: 13px; font-weight: 400; }
+.pp-sum { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+.pp-sub { grid-column: 2 / 3; color: var(--soft); font-size: 13.5px; }
+.pp-dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; }
+.pp-dot.c0 { background: var(--c0); }
+.pp-dot.c1 { background: var(--c1); }
+.doc .pp-list a.pp-go { grid-column: 3; justify-self: end; font-size: 13.5px; white-space: nowrap; }
+.doc .pp-note { margin-top: 18px; }
+.pp-pairs { display: flex; flex-wrap: wrap; gap: 10px; }
+.doc .pp-pairs a { padding: 8px 14px; border: 1px solid var(--pill-border); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; }
+.doc .pp-pairs a:hover { border-color: var(--accent); }
+.doc .pp-pairs a.pp-all { border-color: transparent; color: var(--accent); }
+
 /* The Account page (account.html): signing in by email, then your saved trips */
 .acc button.btn { border: 0; cursor: pointer; font-family: inherit; }
 .acc button.btn:disabled { opacity: 0.6; cursor: default; }
@@ -1447,6 +1497,23 @@ body:has(.home-more) .page-footer { margin-top: 0; }
   .ab-text h2 { font-size: 22px; }
   .ab-text p { font-size: 15px; line-height: 1.6; text-align: left; } /* (narrow lines: justified would leave gaps) */
   .ab-values h2 { font-size: 23px; }
+
+  /* City-pair pages: the live search first, then the map and the list, the
+     key numbers last (.pp-top lets its boxes join the page's own order) */
+  .pp-top { display: contents; }
+  .pp-live { order: 0; flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 28px; padding: 18px; }
+  .pp-live .btn { justify-content: center; }
+  .doc .pp-h2 { order: 1; margin-top: 0; }
+  .pp-split { order: 2; grid-template-columns: 1fr; gap: 10px; }
+  .pp-map-box { min-height: 0; aspect-ratio: 4 / 3.6; }
+  .doc .pp-list li { padding: 12px 2px; }
+  .pp-wide { display: none; }
+  .pp-fact { order: 3; display: flex; align-items: baseline; gap: 10px; margin-top: 8px; padding: 12px 16px; }
+  .pp-fact:first-child { margin-top: 26px; }
+  .pp-fact b { font-size: 22px; flex: none; }
+  .doc .pp-intro { order: 4; margin-top: 14px; font-size: 16px; }
+  .pp-pairs { gap: 8px; }
+  .doc .pp-pairs a { padding: 6px 11px; font-size: 13px; }
 
   /* The map: not under the list (nobody would scroll that far) — the "Map"
      button at the bottom of the screen opens it full screen instead */

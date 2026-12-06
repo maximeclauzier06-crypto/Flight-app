@@ -1,0 +1,4789 @@
+{
+ "pairs": {
+  "brussels-stockholm": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "BRU",
+     "name": "Brussels",
+     "lat": 50.8503,
+     "lon": 4.3517
+    },
+    {
+     "code": "STO",
+     "name": "Stockholm",
+     "lat": 59.3328,
+     "lon": 18.0645
+    }
+   ],
+   "places": [
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 39,
+       "direct": true
+      },
+      {
+       "price": 33,
+       "direct": true
+      }
+     ],
+     "total": 72
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 39,
+       "direct": true
+      },
+      {
+       "price": 44,
+       "direct": true
+      }
+     ],
+     "total": 83
+    },
+    {
+     "code": "MLA",
+     "name": "Malta",
+     "country": "Malta",
+     "lat": 35.8498,
+     "lon": 14.4954,
+     "each": [
+      {
+       "price": 33,
+       "direct": true
+      },
+      {
+       "price": 59,
+       "direct": true
+      }
+     ],
+     "total": 92
+    },
+    {
+     "code": "RIX",
+     "name": "Riga",
+     "country": "Latvia",
+     "lat": 56.9496,
+     "lon": 24.1052,
+     "each": [
+      {
+       "price": 60,
+       "direct": true
+      },
+      {
+       "price": 34,
+       "direct": true
+      }
+     ],
+     "total": 94
+    },
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 44,
+       "direct": true
+      },
+      {
+       "price": 72,
+       "direct": true
+      }
+     ],
+     "total": 116
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 46,
+       "direct": true
+      },
+      {
+       "price": 70,
+       "direct": true
+      }
+     ],
+     "total": 116
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 66,
+       "direct": true
+      },
+      {
+       "price": 63,
+       "direct": true
+      }
+     ],
+     "total": 129
+    },
+    {
+     "code": "VIE",
+     "name": "Vienna",
+     "country": "Austria",
+     "lat": 48.2082,
+     "lon": 16.3738,
+     "each": [
+      {
+       "price": 48,
+       "direct": true
+      },
+      {
+       "price": 84,
+       "direct": true
+      }
+     ],
+     "total": 132
+    }
+   ],
+   "reachable": 37,
+   "directForBoth": 15
+  },
+  "berlin-london": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "BER",
+     "name": "Berlin",
+     "lat": 52.5234,
+     "lon": 13.4114
+    },
+    {
+     "code": "LON",
+     "name": "London",
+     "lat": 51.5074,
+     "lon": -0.1278
+    }
+   ],
+   "places": [
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 42,
+       "direct": true
+      },
+      {
+       "price": 36,
+       "direct": true
+      }
+     ],
+     "total": 78
+    },
+    {
+     "code": "BUD",
+     "name": "Budapest",
+     "country": "Hungary",
+     "lat": 47.4984,
+     "lon": 19.0408,
+     "each": [
+      {
+       "price": 36,
+       "direct": true
+      },
+      {
+       "price": 53,
+       "direct": true
+      }
+     ],
+     "total": 89
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 58,
+       "direct": true
+      },
+      {
+       "price": 40,
+       "direct": true
+      }
+     ],
+     "total": 98
+    },
+    {
+     "code": "SOF",
+     "name": "Sofia",
+     "country": "Bulgaria",
+     "lat": 42.6977,
+     "lon": 23.3219,
+     "each": [
+      {
+       "price": 51,
+       "direct": true
+      },
+      {
+       "price": 61,
+       "direct": true
+      }
+     ],
+     "total": 112
+    },
+    {
+     "code": "VCE",
+     "name": "Venice",
+     "country": "Italy",
+     "lat": 45.4408,
+     "lon": 12.3155,
+     "each": [
+      {
+       "price": 53,
+       "direct": true
+      },
+      {
+       "price": 62,
+       "direct": true
+      }
+     ],
+     "total": 115
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "country": "Spain",
+     "lat": 40.4167,
+     "lon": -3.7003,
+     "each": [
+      {
+       "price": 79,
+       "direct": true
+      },
+      {
+       "price": 39,
+       "direct": true
+      }
+     ],
+     "total": 118
+    },
+    {
+     "code": "VLC",
+     "name": "Valencia",
+     "country": "Spain",
+     "lat": 39.4699,
+     "lon": -0.3763,
+     "each": [
+      {
+       "price": 69,
+       "direct": true
+      },
+      {
+       "price": 49,
+       "direct": true
+      }
+     ],
+     "total": 118
+    },
+    {
+     "code": "VNO",
+     "name": "Vilnius",
+     "country": "Lithuania",
+     "lat": 54.6872,
+     "lon": 25.2797,
+     "each": [
+      {
+       "price": 54,
+       "direct": true
+      },
+      {
+       "price": 66,
+       "direct": true
+      }
+     ],
+     "total": 120
+    }
+   ],
+   "reachable": 40,
+   "directForBoth": 23
+  },
+  "berlin-madrid": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "BER",
+     "name": "Berlin",
+     "lat": 52.5234,
+     "lon": 13.4114
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "lat": 40.4167,
+     "lon": -3.7003
+    }
+   ],
+   "places": [
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 42,
+       "direct": true
+      },
+      {
+       "price": 30,
+       "direct": true
+      }
+     ],
+     "total": 72
+    },
+    {
+     "code": "LON",
+     "name": "London",
+     "country": "United Kingdom",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "each": [
+      {
+       "price": 75,
+       "direct": true
+      },
+      {
+       "price": 39,
+       "direct": true
+      }
+     ],
+     "total": 114
+    },
+    {
+     "code": "PMI",
+     "name": "Palma",
+     "country": "Spain",
+     "lat": 39.5696,
+     "lon": 2.6502,
+     "each": [
+      {
+       "price": 82,
+       "direct": true
+      },
+      {
+       "price": 33,
+       "direct": true
+      }
+     ],
+     "total": 115
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 67,
+       "direct": true
+      },
+      {
+       "price": 49,
+       "direct": true
+      }
+     ],
+     "total": 116
+    },
+    {
+     "code": "CTA",
+     "name": "Catania",
+     "country": "Italy",
+     "lat": 37.5079,
+     "lon": 15.083,
+     "each": [
+      {
+       "price": 86,
+       "direct": true
+      },
+      {
+       "price": 37,
+       "direct": true
+      }
+     ],
+     "total": 123
+    },
+    {
+     "code": "SOF",
+     "name": "Sofia",
+     "country": "Bulgaria",
+     "lat": 42.6977,
+     "lon": 23.3219,
+     "each": [
+      {
+       "price": 51,
+       "direct": true
+      },
+      {
+       "price": 76,
+       "direct": true
+      }
+     ],
+     "total": 127
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 58,
+       "direct": true
+      },
+      {
+       "price": 78,
+       "direct": true
+      }
+     ],
+     "total": 136
+    },
+    {
+     "code": "RAK",
+     "name": "Marrakech",
+     "country": "Morocco",
+     "lat": 31.6295,
+     "lon": -7.9811,
+     "each": [
+      {
+       "price": 104,
+       "direct": false
+      },
+      {
+       "price": 37,
+       "direct": true
+      }
+     ],
+     "total": 141
+    }
+   ],
+   "reachable": 33,
+   "directForBoth": 11
+  },
+  "berlin-nice": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "BER",
+     "name": "Berlin",
+     "lat": 52.5234,
+     "lon": 13.4114
+    },
+    {
+     "code": "NCE",
+     "name": "Nice",
+     "lat": 43.7102,
+     "lon": 7.262
+    }
+   ],
+   "places": [
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 58,
+       "direct": true
+      },
+      {
+       "price": 61,
+       "direct": true
+      }
+     ],
+     "total": 119
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 67,
+       "direct": true
+      },
+      {
+       "price": 62,
+       "direct": true
+      }
+     ],
+     "total": 129
+    },
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "country": "France",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "each": [
+      {
+       "price": 75,
+       "direct": true
+      },
+      {
+       "price": 70,
+       "direct": true
+      }
+     ],
+     "total": 145
+    },
+    {
+     "code": "VCE",
+     "name": "Venice",
+     "country": "Italy",
+     "lat": 45.4408,
+     "lon": 12.3155,
+     "each": [
+      {
+       "price": 46,
+       "direct": true
+      },
+      {
+       "price": 104,
+       "direct": true
+      }
+     ],
+     "total": 150
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "country": "Spain",
+     "lat": 40.4167,
+     "lon": -3.7003,
+     "each": [
+      {
+       "price": 79,
+       "direct": true
+      },
+      {
+       "price": 91,
+       "direct": true
+      }
+     ],
+     "total": 170
+    },
+    {
+     "code": "LON",
+     "name": "London",
+     "country": "United Kingdom",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "each": [
+      {
+       "price": 75,
+       "direct": true
+      },
+      {
+       "price": 98,
+       "direct": true
+      }
+     ],
+     "total": 173
+    },
+    {
+     "code": "RAK",
+     "name": "Marrakech",
+     "country": "Morocco",
+     "lat": 31.6295,
+     "lon": -7.9811,
+     "each": [
+      {
+       "price": 104,
+       "direct": false
+      },
+      {
+       "price": 76,
+       "direct": true
+      }
+     ],
+     "total": 180
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 67,
+       "direct": true
+      },
+      {
+       "price": 137,
+       "direct": false
+      }
+     ],
+     "total": 204
+    }
+   ],
+   "reachable": 25,
+   "directForBoth": 15
+  },
+  "berlin-oslo": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "BER",
+     "name": "Berlin",
+     "lat": 52.5234,
+     "lon": 13.4114
+    },
+    {
+     "code": "OSL",
+     "name": "Oslo",
+     "lat": 59.9139,
+     "lon": 10.7522
+    }
+   ],
+   "places": [
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 42,
+       "direct": true
+      },
+      {
+       "price": 50,
+       "direct": true
+      }
+     ],
+     "total": 92
+    },
+    {
+     "code": "LON",
+     "name": "London",
+     "country": "United Kingdom",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "each": [
+      {
+       "price": 55,
+       "direct": true
+      },
+      {
+       "price": 53,
+       "direct": true
+      }
+     ],
+     "total": 108
+    },
+    {
+     "code": "BUD",
+     "name": "Budapest",
+     "country": "Hungary",
+     "lat": 47.4984,
+     "lon": 19.0408,
+     "each": [
+      {
+       "price": 47,
+       "direct": true
+      },
+      {
+       "price": 79,
+       "direct": true
+      }
+     ],
+     "total": 126
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 67,
+       "direct": true
+      },
+      {
+       "price": 93,
+       "direct": false
+      }
+     ],
+     "total": 160
+    },
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "country": "France",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "each": [
+      {
+       "price": 75,
+       "direct": true
+      },
+      {
+       "price": 104,
+       "direct": true
+      }
+     ],
+     "total": 179
+    },
+    {
+     "code": "ALC",
+     "name": "Alicante",
+     "country": "Spain",
+     "lat": 38.3452,
+     "lon": -0.481,
+     "each": [
+      {
+       "price": 114,
+       "direct": false
+      },
+      {
+       "price": 74,
+       "direct": true
+      }
+     ],
+     "total": 188
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 77,
+       "direct": true
+      },
+      {
+       "price": 114,
+       "direct": true
+      }
+     ],
+     "total": 191
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "country": "Spain",
+     "lat": 40.4167,
+     "lon": -3.7003,
+     "each": [
+      {
+       "price": 79,
+       "direct": true
+      },
+      {
+       "price": 114,
+       "direct": true
+      }
+     ],
+     "total": 193
+    }
+   ],
+   "reachable": 23,
+   "directForBoth": 13
+  },
+  "berlin-paris": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "BER",
+     "name": "Berlin",
+     "lat": 52.5234,
+     "lon": 13.4114
+    },
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522
+    }
+   ],
+   "places": [
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 42,
+       "direct": true
+      },
+      {
+       "price": 39,
+       "direct": true
+      }
+     ],
+     "total": 81
+    },
+    {
+     "code": "VCE",
+     "name": "Venice",
+     "country": "Italy",
+     "lat": 45.4408,
+     "lon": 12.3155,
+     "each": [
+      {
+       "price": 46,
+       "direct": true
+      },
+      {
+       "price": 39,
+       "direct": true
+      }
+     ],
+     "total": 85
+    },
+    {
+     "code": "SOF",
+     "name": "Sofia",
+     "country": "Bulgaria",
+     "lat": 42.6977,
+     "lon": 23.3219,
+     "each": [
+      {
+       "price": 51,
+       "direct": true
+      },
+      {
+       "price": 48,
+       "direct": true
+      }
+     ],
+     "total": 99
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 58,
+       "direct": true
+      },
+      {
+       "price": 55,
+       "direct": true
+      }
+     ],
+     "total": 113
+    },
+    {
+     "code": "VLC",
+     "name": "Valencia",
+     "country": "Spain",
+     "lat": 39.4699,
+     "lon": -0.3763,
+     "each": [
+      {
+       "price": 69,
+       "direct": true
+      },
+      {
+       "price": 47,
+       "direct": true
+      }
+     ],
+     "total": 116
+    },
+    {
+     "code": "BUD",
+     "name": "Budapest",
+     "country": "Hungary",
+     "lat": 47.4984,
+     "lon": 19.0408,
+     "each": [
+      {
+       "price": 47,
+       "direct": true
+      },
+      {
+       "price": 76,
+       "direct": true
+      }
+     ],
+     "total": 123
+    },
+    {
+     "code": "STO",
+     "name": "Stockholm",
+     "country": "Sweden",
+     "lat": 59.3328,
+     "lon": 18.0645,
+     "each": [
+      {
+       "price": 70,
+       "direct": true
+      },
+      {
+       "price": 66,
+       "direct": true
+      }
+     ],
+     "total": 136
+    },
+    {
+     "code": "NAP",
+     "name": "Naples",
+     "country": "Italy",
+     "lat": 40.8518,
+     "lon": 14.2681,
+     "each": [
+      {
+       "price": 76,
+       "direct": true
+      },
+      {
+       "price": 69,
+       "direct": false
+      }
+     ],
+     "total": 145
+    }
+   ],
+   "reachable": 35,
+   "directForBoth": 20
+  },
+  "berlin-rome": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "BER",
+     "name": "Berlin",
+     "lat": 52.5234,
+     "lon": 13.4114
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "lat": 41.8905,
+     "lon": 12.4942
+    }
+   ],
+   "places": [
+    {
+     "code": "BUD",
+     "name": "Budapest",
+     "country": "Hungary",
+     "lat": 47.4984,
+     "lon": 19.0408,
+     "each": [
+      {
+       "price": 36,
+       "direct": true
+      },
+      {
+       "price": 42,
+       "direct": true
+      }
+     ],
+     "total": 78
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 58,
+       "direct": true
+      },
+      {
+       "price": 46,
+       "direct": true
+      }
+     ],
+     "total": 104
+    },
+    {
+     "code": "VLC",
+     "name": "Valencia",
+     "country": "Spain",
+     "lat": 39.4699,
+     "lon": -0.3763,
+     "each": [
+      {
+       "price": 69,
+       "direct": true
+      },
+      {
+       "price": 41,
+       "direct": true
+      }
+     ],
+     "total": 110
+    },
+    {
+     "code": "LON",
+     "name": "London",
+     "country": "United Kingdom",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "each": [
+      {
+       "price": 55,
+       "direct": true
+      },
+      {
+       "price": 57,
+       "direct": true
+      }
+     ],
+     "total": 112
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 67,
+       "direct": true
+      },
+      {
+       "price": 45,
+       "direct": true
+      }
+     ],
+     "total": 112
+    },
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 42,
+       "direct": true
+      },
+      {
+       "price": 76,
+       "direct": false
+      }
+     ],
+     "total": 118
+    },
+    {
+     "code": "VCE",
+     "name": "Venice",
+     "country": "Italy",
+     "lat": 45.4408,
+     "lon": 12.3155,
+     "each": [
+      {
+       "price": 53,
+       "direct": true
+      },
+      {
+       "price": 75,
+       "direct": false
+      }
+     ],
+     "total": 128
+    },
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "country": "France",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "each": [
+      {
+       "price": 75,
+       "direct": true
+      },
+      {
+       "price": 57,
+       "direct": true
+      }
+     ],
+     "total": 132
+    }
+   ],
+   "reachable": 37,
+   "directForBoth": 18
+  },
+  "berlin-stockholm": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "BER",
+     "name": "Berlin",
+     "lat": 52.5234,
+     "lon": 13.4114
+    },
+    {
+     "code": "STO",
+     "name": "Stockholm",
+     "lat": 59.3328,
+     "lon": 18.0645
+    }
+   ],
+   "places": [
+    {
+     "code": "BUD",
+     "name": "Budapest",
+     "country": "Hungary",
+     "lat": 47.4984,
+     "lon": 19.0408,
+     "each": [
+      {
+       "price": 36,
+       "direct": true
+      },
+      {
+       "price": 46,
+       "direct": true
+      }
+     ],
+     "total": 82
+    },
+    {
+     "code": "LON",
+     "name": "London",
+     "country": "United Kingdom",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "each": [
+      {
+       "price": 63,
+       "direct": true
+      },
+      {
+       "price": 47,
+       "direct": true
+      }
+     ],
+     "total": 110
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 67,
+       "direct": true
+      },
+      {
+       "price": 44,
+       "direct": true
+      }
+     ],
+     "total": 111
+    },
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 42,
+       "direct": true
+      },
+      {
+       "price": 72,
+       "direct": true
+      }
+     ],
+     "total": 114
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 58,
+       "direct": true
+      },
+      {
+       "price": 63,
+       "direct": true
+      }
+     ],
+     "total": 121
+    },
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "country": "France",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "each": [
+      {
+       "price": 75,
+       "direct": true
+      },
+      {
+       "price": 66,
+       "direct": true
+      }
+     ],
+     "total": 141
+    },
+    {
+     "code": "PMI",
+     "name": "Palma",
+     "country": "Spain",
+     "lat": 39.5696,
+     "lon": 2.6502,
+     "each": [
+      {
+       "price": 82,
+       "direct": true
+      },
+      {
+       "price": 74,
+       "direct": true
+      }
+     ],
+     "total": 156
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "country": "Spain",
+     "lat": 40.4167,
+     "lon": -3.7003,
+     "each": [
+      {
+       "price": 79,
+       "direct": true
+      },
+      {
+       "price": 87,
+       "direct": false
+      }
+     ],
+     "total": 166
+    }
+   ],
+   "reachable": 30,
+   "directForBoth": 13
+  },
+  "brussels-madrid": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "BRU",
+     "name": "Brussels",
+     "lat": 50.8503,
+     "lon": 4.3517
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "lat": 40.4167,
+     "lon": -3.7003
+    }
+   ],
+   "places": [
+    {
+     "code": "TRN",
+     "name": "Turin",
+     "country": "Italy",
+     "lat": 45.0706,
+     "lon": 7.6866,
+     "each": [
+      {
+       "price": 38,
+       "direct": true
+      },
+      {
+       "price": 50,
+       "direct": true
+      }
+     ],
+     "total": 88
+    },
+    {
+     "code": "RAK",
+     "name": "Marrakech",
+     "country": "Morocco",
+     "lat": 31.6295,
+     "lon": -7.9811,
+     "each": [
+      {
+       "price": 52,
+       "direct": true
+      },
+      {
+       "price": 37,
+       "direct": true
+      }
+     ],
+     "total": 89
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 46,
+       "direct": true
+      },
+      {
+       "price": 61,
+       "direct": true
+      }
+     ],
+     "total": 107
+    },
+    {
+     "code": "MLA",
+     "name": "Malta",
+     "country": "Malta",
+     "lat": 35.8498,
+     "lon": 14.4954,
+     "each": [
+      {
+       "price": 33,
+       "direct": true
+      },
+      {
+       "price": 79,
+       "direct": true
+      }
+     ],
+     "total": 112
+    },
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 39,
+       "direct": true
+      },
+      {
+       "price": 84,
+       "direct": true
+      }
+     ],
+     "total": 123
+    },
+    {
+     "code": "ACE",
+     "name": "Arrecife",
+     "country": "Spain",
+     "lat": 28.9652,
+     "lon": -13.555,
+     "each": [
+      {
+       "price": 88,
+       "direct": true
+      },
+      {
+       "price": 37,
+       "direct": true
+      }
+     ],
+     "total": 125
+    },
+    {
+     "code": "OVD",
+     "name": "Asturias",
+     "country": "Spain",
+     "lat": 43.3619,
+     "lon": -5.8494,
+     "each": [
+      {
+       "price": 89,
+       "direct": true
+      },
+      {
+       "price": 37,
+       "direct": true
+      }
+     ],
+     "total": 126
+    },
+    {
+     "code": "AGP",
+     "name": "Malaga",
+     "country": "Spain",
+     "lat": 36.7196,
+     "lon": -4.42,
+     "each": [
+      {
+       "price": 73,
+       "direct": true
+      },
+      {
+       "price": 57,
+       "direct": true
+      }
+     ],
+     "total": 130
+    }
+   ],
+   "reachable": 39,
+   "directForBoth": 21
+  },
+  "brussels-nice": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "BRU",
+     "name": "Brussels",
+     "lat": 50.8503,
+     "lon": 4.3517
+    },
+    {
+     "code": "NCE",
+     "name": "Nice",
+     "lat": 43.7102,
+     "lon": 7.262
+    }
+   ],
+   "places": [
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 47,
+       "direct": true
+      },
+      {
+       "price": 62,
+       "direct": true
+      }
+     ],
+     "total": 109
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 66,
+       "direct": true
+      },
+      {
+       "price": 61,
+       "direct": true
+      }
+     ],
+     "total": 127
+    },
+    {
+     "code": "RAK",
+     "name": "Marrakech",
+     "country": "Morocco",
+     "lat": 31.6295,
+     "lon": -7.9811,
+     "each": [
+      {
+       "price": 52,
+       "direct": true
+      },
+      {
+       "price": 76,
+       "direct": true
+      }
+     ],
+     "total": 128
+    },
+    {
+     "code": "KRK",
+     "name": "Krakow",
+     "country": "Poland",
+     "lat": 50.0647,
+     "lon": 19.945,
+     "each": [
+      {
+       "price": 54,
+       "direct": true
+      },
+      {
+       "price": 98,
+       "direct": true
+      }
+     ],
+     "total": 152
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "country": "Spain",
+     "lat": 40.4167,
+     "lon": -3.7003,
+     "each": [
+      {
+       "price": 79,
+       "direct": true
+      },
+      {
+       "price": 91,
+       "direct": true
+      }
+     ],
+     "total": 170
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 39,
+       "direct": true
+      },
+      {
+       "price": 137,
+       "direct": false
+      }
+     ],
+     "total": 176
+    },
+    {
+     "code": "VCE",
+     "name": "Venice",
+     "country": "Italy",
+     "lat": 45.4408,
+     "lon": 12.3155,
+     "each": [
+      {
+       "price": 39,
+       "direct": true
+      },
+      {
+       "price": 150,
+       "direct": true
+      }
+     ],
+     "total": 189
+    },
+    {
+     "code": "GVA",
+     "name": "Geneva",
+     "country": "Switzerland",
+     "lat": 46.1984,
+     "lon": 6.1423,
+     "each": [
+      {
+       "price": 148,
+       "direct": true
+      },
+      {
+       "price": 74,
+       "direct": true
+      }
+     ],
+     "total": 222
+    }
+   ],
+   "reachable": 24,
+   "directForBoth": 14
+  },
+  "brussels-oslo": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "BRU",
+     "name": "Brussels",
+     "lat": 50.8503,
+     "lon": 4.3517
+    },
+    {
+     "code": "OSL",
+     "name": "Oslo",
+     "lat": 59.9139,
+     "lon": 10.7522
+    }
+   ],
+   "places": [
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 44,
+       "direct": true
+      },
+      {
+       "price": 50,
+       "direct": true
+      }
+     ],
+     "total": 94
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 46,
+       "direct": true
+      },
+      {
+       "price": 67,
+       "direct": true
+      }
+     ],
+     "total": 113
+    },
+    {
+     "code": "KRK",
+     "name": "Krakow",
+     "country": "Poland",
+     "lat": 50.0647,
+     "lon": 19.945,
+     "each": [
+      {
+       "price": 54,
+       "direct": true
+      },
+      {
+       "price": 80,
+       "direct": true
+      }
+     ],
+     "total": 134
+    },
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 94,
+       "direct": true
+      },
+      {
+       "price": 45,
+       "direct": true
+      }
+     ],
+     "total": 139
+    },
+    {
+     "code": "BUD",
+     "name": "Budapest",
+     "country": "Hungary",
+     "lat": 47.4984,
+     "lon": 19.0408,
+     "each": [
+      {
+       "price": 61,
+       "direct": true
+      },
+      {
+       "price": 79,
+       "direct": true
+      }
+     ],
+     "total": 140
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 49,
+       "direct": true
+      },
+      {
+       "price": 93,
+       "direct": false
+      }
+     ],
+     "total": 142
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "country": "Spain",
+     "lat": 40.4167,
+     "lon": -3.7003,
+     "each": [
+      {
+       "price": 79,
+       "direct": true
+      },
+      {
+       "price": 114,
+       "direct": true
+      }
+     ],
+     "total": 193
+    },
+    {
+     "code": "BUH",
+     "name": "Bucharest",
+     "country": "Romania",
+     "lat": 44.4377,
+     "lon": 26.0974,
+     "each": [
+      {
+       "price": 94,
+       "direct": true
+      },
+      {
+       "price": 107,
+       "direct": true
+      }
+     ],
+     "total": 201
+    }
+   ],
+   "reachable": 23,
+   "directForBoth": 12
+  },
+  "brussels-rome": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "BRU",
+     "name": "Brussels",
+     "lat": 50.8503,
+     "lon": 4.3517
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "lat": 41.8905,
+     "lon": 12.4942
+    }
+   ],
+   "places": [
+    {
+     "code": "MLA",
+     "name": "Malta",
+     "country": "Malta",
+     "lat": 35.8498,
+     "lon": 14.4954,
+     "each": [
+      {
+       "price": 33,
+       "direct": true
+      },
+      {
+       "price": 41,
+       "direct": true
+      }
+     ],
+     "total": 74
+    },
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 39,
+       "direct": true
+      },
+      {
+       "price": 42,
+       "direct": true
+      }
+     ],
+     "total": 81
+    },
+    {
+     "code": "BUD",
+     "name": "Budapest",
+     "country": "Hungary",
+     "lat": 47.4984,
+     "lon": 19.0408,
+     "each": [
+      {
+       "price": 55,
+       "direct": true
+      },
+      {
+       "price": 54,
+       "direct": true
+      }
+     ],
+     "total": 109
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 66,
+       "direct": true
+      },
+      {
+       "price": 46,
+       "direct": true
+      }
+     ],
+     "total": 112
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 42,
+       "direct": true
+      },
+      {
+       "price": 73,
+       "direct": false
+      }
+     ],
+     "total": 115
+    },
+    {
+     "code": "VCE",
+     "name": "Venice",
+     "country": "Italy",
+     "lat": 45.4408,
+     "lon": 12.3155,
+     "each": [
+      {
+       "price": 41,
+       "direct": true
+      },
+      {
+       "price": 75,
+       "direct": false
+      }
+     ],
+     "total": 116
+    },
+    {
+     "code": "RAK",
+     "name": "Marrakech",
+     "country": "Morocco",
+     "lat": 31.6295,
+     "lon": -7.9811,
+     "each": [
+      {
+       "price": 52,
+       "direct": true
+      },
+      {
+       "price": 68,
+       "direct": true
+      }
+     ],
+     "total": 120
+    },
+    {
+     "code": "PMO",
+     "name": "Palermo",
+     "country": "Italy",
+     "lat": 38.1157,
+     "lon": 13.3615,
+     "each": [
+      {
+       "price": 91,
+       "direct": true
+      },
+      {
+       "price": 30,
+       "direct": true
+      }
+     ],
+     "total": 121
+    }
+   ],
+   "reachable": 40,
+   "directForBoth": 22
+  },
+  "london-madrid": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "LON",
+     "name": "London",
+     "lat": 51.5074,
+     "lon": -0.1278
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "lat": 40.4167,
+     "lon": -3.7003
+    }
+   ],
+   "places": [
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 38,
+       "direct": true
+      },
+      {
+       "price": 36,
+       "direct": true
+      }
+     ],
+     "total": 74
+    },
+    {
+     "code": "DUB",
+     "name": "Dublin",
+     "country": "Ireland",
+     "lat": 53.3498,
+     "lon": -6.2603,
+     "each": [
+      {
+       "price": 33,
+       "direct": true
+      },
+      {
+       "price": 50,
+       "direct": true
+      }
+     ],
+     "total": 83
+    },
+    {
+     "code": "TRN",
+     "name": "Turin",
+     "country": "Italy",
+     "lat": 45.0706,
+     "lon": 7.6866,
+     "each": [
+      {
+       "price": 40,
+       "direct": true
+      },
+      {
+       "price": 50,
+       "direct": true
+      }
+     ],
+     "total": 90
+    },
+    {
+     "code": "AGP",
+     "name": "Malaga",
+     "country": "Spain",
+     "lat": 36.7196,
+     "lon": -4.42,
+     "each": [
+      {
+       "price": 42,
+       "direct": true
+      },
+      {
+       "price": 57,
+       "direct": true
+      }
+     ],
+     "total": 99
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 48,
+       "direct": true
+      },
+      {
+       "price": 61,
+       "direct": true
+      }
+     ],
+     "total": 109
+    },
+    {
+     "code": "TCI",
+     "name": "Tenerife",
+     "country": "Spain",
+     "lat": 28.2916,
+     "lon": -16.6291,
+     "each": [
+      {
+       "price": 43,
+       "direct": true
+      },
+      {
+       "price": 72,
+       "direct": true
+      }
+     ],
+     "total": 115
+    },
+    {
+     "code": "RAK",
+     "name": "Marrakech",
+     "country": "Morocco",
+     "lat": 31.6295,
+     "lon": -7.9811,
+     "each": [
+      {
+       "price": 88,
+       "direct": true
+      },
+      {
+       "price": 37,
+       "direct": true
+      }
+     ],
+     "total": 125
+    },
+    {
+     "code": "BUD",
+     "name": "Budapest",
+     "country": "Hungary",
+     "lat": 47.4984,
+     "lon": 19.0408,
+     "each": [
+      {
+       "price": 53,
+       "direct": true
+      },
+      {
+       "price": 75,
+       "direct": true
+      }
+     ],
+     "total": 128
+    }
+   ],
+   "reachable": 42,
+   "directForBoth": 21
+  },
+  "london-nice": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "LON",
+     "name": "London",
+     "lat": 51.5074,
+     "lon": -0.1278
+    },
+    {
+     "code": "NCE",
+     "name": "Nice",
+     "lat": 43.7102,
+     "lon": 7.262
+    }
+   ],
+   "places": [
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 40,
+       "direct": true
+      },
+      {
+       "price": 61,
+       "direct": true
+      }
+     ],
+     "total": 101
+    },
+    {
+     "code": "GVA",
+     "name": "Geneva",
+     "country": "Switzerland",
+     "lat": 46.1984,
+     "lon": 6.1423,
+     "each": [
+      {
+       "price": 55,
+       "direct": true
+      },
+      {
+       "price": 58,
+       "direct": true
+      }
+     ],
+     "total": 113
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "country": "Spain",
+     "lat": 40.4167,
+     "lon": -3.7003,
+     "each": [
+      {
+       "price": 39,
+       "direct": true
+      },
+      {
+       "price": 91,
+       "direct": true
+      }
+     ],
+     "total": 130
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 62,
+       "direct": true
+      },
+      {
+       "price": 69,
+       "direct": true
+      }
+     ],
+     "total": 131
+    },
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "country": "France",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "each": [
+      {
+       "price": 79,
+       "direct": true
+      },
+      {
+       "price": 70,
+       "direct": true
+      }
+     ],
+     "total": 149
+    },
+    {
+     "code": "KRK",
+     "name": "Krakow",
+     "country": "Poland",
+     "lat": 50.0647,
+     "lon": 19.945,
+     "each": [
+      {
+       "price": 56,
+       "direct": true
+      },
+      {
+       "price": 98,
+       "direct": true
+      }
+     ],
+     "total": 154
+    },
+    {
+     "code": "PRG",
+     "name": "Prague",
+     "country": "Czechia",
+     "lat": 50.0755,
+     "lon": 14.4378,
+     "each": [
+      {
+       "price": 56,
+       "direct": true
+      },
+      {
+       "price": 104,
+       "direct": true
+      }
+     ],
+     "total": 160
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 38,
+       "direct": true
+      },
+      {
+       "price": 137,
+       "direct": false
+      }
+     ],
+     "total": 175
+    }
+   ],
+   "reachable": 27,
+   "directForBoth": 16
+  },
+  "london-oslo": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "LON",
+     "name": "London",
+     "lat": 51.5074,
+     "lon": -0.1278
+    },
+    {
+     "code": "OSL",
+     "name": "Oslo",
+     "lat": 59.9139,
+     "lon": 10.7522
+    }
+   ],
+   "places": [
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 36,
+       "direct": true
+      },
+      {
+       "price": 50,
+       "direct": true
+      }
+     ],
+     "total": 86
+    },
+    {
+     "code": "ALC",
+     "name": "Alicante",
+     "country": "Spain",
+     "lat": 38.3452,
+     "lon": -0.481,
+     "each": [
+      {
+       "price": 38,
+       "direct": true
+      },
+      {
+       "price": 74,
+       "direct": true
+      }
+     ],
+     "total": 112
+    },
+    {
+     "code": "WRO",
+     "name": "Wroclaw",
+     "country": "Poland",
+     "lat": 51.1079,
+     "lon": 17.0385,
+     "each": [
+      {
+       "price": 46,
+       "direct": true
+      },
+      {
+       "price": 82,
+       "direct": true
+      }
+     ],
+     "total": 128
+    },
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 42,
+       "direct": true
+      },
+      {
+       "price": 89,
+       "direct": true
+      }
+     ],
+     "total": 131
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 38,
+       "direct": true
+      },
+      {
+       "price": 93,
+       "direct": false
+      }
+     ],
+     "total": 131
+    },
+    {
+     "code": "KRK",
+     "name": "Krakow",
+     "country": "Poland",
+     "lat": 50.0647,
+     "lon": 19.945,
+     "each": [
+      {
+       "price": 56,
+       "direct": true
+      },
+      {
+       "price": 80,
+       "direct": true
+      }
+     ],
+     "total": 136
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "country": "Spain",
+     "lat": 40.4167,
+     "lon": -3.7003,
+     "each": [
+      {
+       "price": 39,
+       "direct": true
+      },
+      {
+       "price": 114,
+       "direct": true
+      }
+     ],
+     "total": 153
+    },
+    {
+     "code": "AGP",
+     "name": "Malaga",
+     "country": "Spain",
+     "lat": 36.7196,
+     "lon": -4.42,
+     "each": [
+      {
+       "price": 42,
+       "direct": true
+      },
+      {
+       "price": 118,
+       "direct": true
+      }
+     ],
+     "total": 160
+    }
+   ],
+   "reachable": 28,
+   "directForBoth": 16
+  },
+  "london-rome": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "LON",
+     "name": "London",
+     "lat": 51.5074,
+     "lon": -0.1278
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "lat": 41.8905,
+     "lon": 12.4942
+    }
+   ],
+   "places": [
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 42,
+       "direct": true
+      },
+      {
+       "price": 33,
+       "direct": true
+      }
+     ],
+     "total": 75
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 40,
+       "direct": true
+      },
+      {
+       "price": 46,
+       "direct": true
+      }
+     ],
+     "total": 86
+    },
+    {
+     "code": "VLC",
+     "name": "Valencia",
+     "country": "Spain",
+     "lat": 39.4699,
+     "lon": -0.3763,
+     "each": [
+      {
+       "price": 49,
+       "direct": true
+      },
+      {
+       "price": 41,
+       "direct": true
+      }
+     ],
+     "total": 90
+    },
+    {
+     "code": "BUD",
+     "name": "Budapest",
+     "country": "Hungary",
+     "lat": 47.4984,
+     "lon": 19.0408,
+     "each": [
+      {
+       "price": 53,
+       "direct": true
+      },
+      {
+       "price": 40,
+       "direct": true
+      }
+     ],
+     "total": 93
+    },
+    {
+     "code": "AGP",
+     "name": "Malaga",
+     "country": "Spain",
+     "lat": 36.7196,
+     "lon": -4.42,
+     "each": [
+      {
+       "price": 42,
+       "direct": true
+      },
+      {
+       "price": 52,
+       "direct": true
+      }
+     ],
+     "total": 94
+    },
+    {
+     "code": "VIE",
+     "name": "Vienna",
+     "country": "Austria",
+     "lat": 48.2082,
+     "lon": 16.3738,
+     "each": [
+      {
+       "price": 64,
+       "direct": true
+      },
+      {
+       "price": 43,
+       "direct": true
+      }
+     ],
+     "total": 107
+    },
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 36,
+       "direct": true
+      },
+      {
+       "price": 76,
+       "direct": false
+      }
+     ],
+     "total": 112
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 43,
+       "direct": true
+      },
+      {
+       "price": 73,
+       "direct": false
+      }
+     ],
+     "total": 116
+    }
+   ],
+   "reachable": 40,
+   "directForBoth": 21
+  },
+  "london-stockholm": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "LON",
+     "name": "London",
+     "lat": 51.5074,
+     "lon": -0.1278
+    },
+    {
+     "code": "STO",
+     "name": "Stockholm",
+     "lat": 59.3328,
+     "lon": 18.0645
+    }
+   ],
+   "places": [
+    {
+     "code": "DUB",
+     "name": "Dublin",
+     "country": "Ireland",
+     "lat": 53.3498,
+     "lon": -6.2603,
+     "each": [
+      {
+       "price": 33,
+       "direct": true
+      },
+      {
+       "price": 42,
+       "direct": true
+      }
+     ],
+     "total": 75
+    },
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 42,
+       "direct": true
+      },
+      {
+       "price": 33,
+       "direct": true
+      }
+     ],
+     "total": 75
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 38,
+       "direct": true
+      },
+      {
+       "price": 41,
+       "direct": true
+      }
+     ],
+     "total": 79
+    },
+    {
+     "code": "BUD",
+     "name": "Budapest",
+     "country": "Hungary",
+     "lat": 47.4984,
+     "lon": 19.0408,
+     "each": [
+      {
+       "price": 53,
+       "direct": true
+      },
+      {
+       "price": 46,
+       "direct": true
+      }
+     ],
+     "total": 99
+    },
+    {
+     "code": "AGP",
+     "name": "Malaga",
+     "country": "Spain",
+     "lat": 36.7196,
+     "lon": -4.42,
+     "each": [
+      {
+       "price": 42,
+       "direct": true
+      },
+      {
+       "price": 59,
+       "direct": true
+      }
+     ],
+     "total": 101
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 40,
+       "direct": true
+      },
+      {
+       "price": 63,
+       "direct": true
+      }
+     ],
+     "total": 103
+    },
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 38,
+       "direct": true
+      },
+      {
+       "price": 72,
+       "direct": true
+      }
+     ],
+     "total": 110
+    },
+    {
+     "code": "RIX",
+     "name": "Riga",
+     "country": "Latvia",
+     "lat": 56.9496,
+     "lon": 24.1052,
+     "each": [
+      {
+       "price": 69,
+       "direct": false
+      },
+      {
+       "price": 46,
+       "direct": true
+      }
+     ],
+     "total": 115
+    }
+   ],
+   "reachable": 36,
+   "directForBoth": 17
+  },
+  "madrid-nice": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "lat": 40.4167,
+     "lon": -3.7003
+    },
+    {
+     "code": "NCE",
+     "name": "Nice",
+     "lat": 43.7102,
+     "lon": 7.262
+    }
+   ],
+   "places": [
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 49,
+       "direct": true
+      },
+      {
+       "price": 62,
+       "direct": true
+      }
+     ],
+     "total": 111
+    },
+    {
+     "code": "RAK",
+     "name": "Marrakech",
+     "country": "Morocco",
+     "lat": 31.6295,
+     "lon": -7.9811,
+     "each": [
+      {
+       "price": 37,
+       "direct": true
+      },
+      {
+       "price": 76,
+       "direct": true
+      }
+     ],
+     "total": 113
+    },
+    {
+     "code": "LON",
+     "name": "London",
+     "country": "United Kingdom",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "each": [
+      {
+       "price": 39,
+       "direct": true
+      },
+      {
+       "price": 98,
+       "direct": true
+      }
+     ],
+     "total": 137
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 78,
+       "direct": true
+      },
+      {
+       "price": 63,
+       "direct": true
+      }
+     ],
+     "total": 141
+    },
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "country": "France",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "each": [
+      {
+       "price": 77,
+       "direct": true
+      },
+      {
+       "price": 70,
+       "direct": true
+      }
+     ],
+     "total": 147
+    },
+    {
+     "code": "GVA",
+     "name": "Geneva",
+     "country": "Switzerland",
+     "lat": 46.1984,
+     "lon": 6.1423,
+     "each": [
+      {
+       "price": 107,
+       "direct": true
+      },
+      {
+       "price": 58,
+       "direct": true
+      }
+     ],
+     "total": 165
+    },
+    {
+     "code": "TCI",
+     "name": "Tenerife",
+     "country": "Spain",
+     "lat": 28.2916,
+     "lon": -16.6291,
+     "each": [
+      {
+       "price": 54,
+       "direct": true
+      },
+      {
+       "price": 156,
+       "direct": false
+      }
+     ],
+     "total": 210
+    },
+    {
+     "code": "BER",
+     "name": "Berlin",
+     "country": "Germany",
+     "lat": 52.5234,
+     "lon": 13.4114,
+     "each": [
+      {
+       "price": 113,
+       "direct": true
+      },
+      {
+       "price": 141,
+       "direct": true
+      }
+     ],
+     "total": 254
+    }
+   ],
+   "reachable": 22,
+   "directForBoth": 12
+  },
+  "madrid-oslo": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "lat": 40.4167,
+     "lon": -3.7003
+    },
+    {
+     "code": "OSL",
+     "name": "Oslo",
+     "lat": 59.9139,
+     "lon": 10.7522
+    }
+   ],
+   "places": [
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 30,
+       "direct": true
+      },
+      {
+       "price": 50,
+       "direct": true
+      }
+     ],
+     "total": 80
+    },
+    {
+     "code": "LON",
+     "name": "London",
+     "country": "United Kingdom",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "each": [
+      {
+       "price": 37,
+       "direct": true
+      },
+      {
+       "price": 53,
+       "direct": true
+      }
+     ],
+     "total": 90
+    },
+    {
+     "code": "GDN",
+     "name": "Gdansk",
+     "country": "Poland",
+     "lat": 54.352,
+     "lon": 18.6466,
+     "each": [
+      {
+       "price": 58,
+       "direct": true
+      },
+      {
+       "price": 69,
+       "direct": true
+      }
+     ],
+     "total": 127
+    },
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 84,
+       "direct": true
+      },
+      {
+       "price": 45,
+       "direct": true
+      }
+     ],
+     "total": 129
+    },
+    {
+     "code": "AGP",
+     "name": "Malaga",
+     "country": "Spain",
+     "lat": 36.7196,
+     "lon": -4.42,
+     "each": [
+      {
+       "price": 57,
+       "direct": true
+      },
+      {
+       "price": 118,
+       "direct": true
+      }
+     ],
+     "total": 175
+    },
+    {
+     "code": "ALC",
+     "name": "Alicante",
+     "country": "Spain",
+     "lat": 38.3452,
+     "lon": -0.481,
+     "each": [
+      {
+       "price": 104,
+       "direct": true
+      },
+      {
+       "price": 74,
+       "direct": true
+      }
+     ],
+     "total": 178
+    },
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "country": "France",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "each": [
+      {
+       "price": 80,
+       "direct": true
+      },
+      {
+       "price": 104,
+       "direct": true
+      }
+     ],
+     "total": 184
+    },
+    {
+     "code": "LIS",
+     "name": "Lisbon",
+     "country": "Portugal",
+     "lat": 38.7223,
+     "lon": -9.1393,
+     "each": [
+      {
+       "price": 57,
+       "direct": true
+      },
+      {
+       "price": 135,
+       "direct": false
+      }
+     ],
+     "total": 192
+    }
+   ],
+   "reachable": 25,
+   "directForBoth": 10
+  },
+  "madrid-paris": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "lat": 40.4167,
+     "lon": -3.7003
+    },
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522
+    }
+   ],
+   "places": [
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 36,
+       "direct": true
+      },
+      {
+       "price": 39,
+       "direct": true
+      }
+     ],
+     "total": 75
+    },
+    {
+     "code": "RAK",
+     "name": "Marrakech",
+     "country": "Morocco",
+     "lat": 31.6295,
+     "lon": -7.9811,
+     "each": [
+      {
+       "price": 37,
+       "direct": true
+      },
+      {
+       "price": 46,
+       "direct": true
+      }
+     ],
+     "total": 83
+    },
+    {
+     "code": "DUB",
+     "name": "Dublin",
+     "country": "Ireland",
+     "lat": 53.3498,
+     "lon": -6.2603,
+     "each": [
+      {
+       "price": 50,
+       "direct": true
+      },
+      {
+       "price": 45,
+       "direct": true
+      }
+     ],
+     "total": 95
+    },
+    {
+     "code": "PMI",
+     "name": "Palma",
+     "country": "Spain",
+     "lat": 39.5696,
+     "lon": 2.6502,
+     "each": [
+      {
+       "price": 36,
+       "direct": true
+      },
+      {
+       "price": 60,
+       "direct": true
+      }
+     ],
+     "total": 96
+    },
+    {
+     "code": "MAN",
+     "name": "Manchester",
+     "country": "United Kingdom",
+     "lat": 53.4807,
+     "lon": -2.2344,
+     "each": [
+      {
+       "price": 62,
+       "direct": true
+      },
+      {
+       "price": 36,
+       "direct": true
+      }
+     ],
+     "total": 98
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 49,
+       "direct": true
+      },
+      {
+       "price": 79,
+       "direct": true
+      }
+     ],
+     "total": 128
+    },
+    {
+     "code": "CTA",
+     "name": "Catania",
+     "country": "Italy",
+     "lat": 37.5079,
+     "lon": 15.083,
+     "each": [
+      {
+       "price": 37,
+       "direct": true
+      },
+      {
+       "price": 92,
+       "direct": true
+      }
+     ],
+     "total": 129
+    },
+    {
+     "code": "SVQ",
+     "name": "Sevilla",
+     "country": "Spain",
+     "lat": 37.3826,
+     "lon": -5.9963,
+     "each": [
+      {
+       "price": 58,
+       "direct": true
+      },
+      {
+       "price": 76,
+       "direct": true
+      }
+     ],
+     "total": 134
+    }
+   ],
+   "reachable": 42,
+   "directForBoth": 26
+  },
+  "madrid-rome": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "lat": 40.4167,
+     "lon": -3.7003
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "lat": 41.8905,
+     "lon": 12.4942
+    }
+   ],
+   "places": [
+    {
+     "code": "CTA",
+     "name": "Catania",
+     "country": "Italy",
+     "lat": 37.5079,
+     "lon": 15.083,
+     "each": [
+      {
+       "price": 37,
+       "direct": true
+      },
+      {
+       "price": 47,
+       "direct": true
+      }
+     ],
+     "total": 84
+    },
+    {
+     "code": "LON",
+     "name": "London",
+     "country": "United Kingdom",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "each": [
+      {
+       "price": 37,
+       "direct": true
+      },
+      {
+       "price": 57,
+       "direct": true
+      }
+     ],
+     "total": 94
+    },
+    {
+     "code": "RAK",
+     "name": "Marrakech",
+     "country": "Morocco",
+     "lat": 31.6295,
+     "lon": -7.9811,
+     "each": [
+      {
+       "price": 37,
+       "direct": true
+      },
+      {
+       "price": 68,
+       "direct": true
+      }
+     ],
+     "total": 105
+    },
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 30,
+       "direct": true
+      },
+      {
+       "price": 76,
+       "direct": false
+      }
+     ],
+     "total": 106
+    },
+    {
+     "code": "AGP",
+     "name": "Malaga",
+     "country": "Spain",
+     "lat": 36.7196,
+     "lon": -4.42,
+     "each": [
+      {
+       "price": 57,
+       "direct": true
+      },
+      {
+       "price": 52,
+       "direct": true
+      }
+     ],
+     "total": 109
+    },
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 84,
+       "direct": true
+      },
+      {
+       "price": 33,
+       "direct": true
+      }
+     ],
+     "total": 117
+    },
+    {
+     "code": "PMI",
+     "name": "Palma",
+     "country": "Spain",
+     "lat": 39.5696,
+     "lon": 2.6502,
+     "each": [
+      {
+       "price": 33,
+       "direct": true
+      },
+      {
+       "price": 85,
+       "direct": false
+      }
+     ],
+     "total": 118
+    },
+    {
+     "code": "BUD",
+     "name": "Budapest",
+     "country": "Hungary",
+     "lat": 47.4984,
+     "lon": 19.0408,
+     "each": [
+      {
+       "price": 75,
+       "direct": false
+      },
+      {
+       "price": 44,
+       "direct": true
+      }
+     ],
+     "total": 119
+    }
+   ],
+   "reachable": 39,
+   "directForBoth": 17
+  },
+  "madrid-stockholm": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "lat": 40.4167,
+     "lon": -3.7003
+    },
+    {
+     "code": "STO",
+     "name": "Stockholm",
+     "lat": 59.3328,
+     "lon": 18.0645
+    }
+   ],
+   "places": [
+    {
+     "code": "LON",
+     "name": "London",
+     "country": "United Kingdom",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "each": [
+      {
+       "price": 44,
+       "direct": true
+      },
+      {
+       "price": 47,
+       "direct": true
+      }
+     ],
+     "total": 91
+    },
+    {
+     "code": "DUB",
+     "name": "Dublin",
+     "country": "Ireland",
+     "lat": 53.3498,
+     "lon": -6.2603,
+     "each": [
+      {
+       "price": 50,
+       "direct": true
+      },
+      {
+       "price": 49,
+       "direct": true
+      }
+     ],
+     "total": 99
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 49,
+       "direct": true
+      },
+      {
+       "price": 55,
+       "direct": true
+      }
+     ],
+     "total": 104
+    },
+    {
+     "code": "PMI",
+     "name": "Palma",
+     "country": "Spain",
+     "lat": 39.5696,
+     "lon": 2.6502,
+     "each": [
+      {
+       "price": 33,
+       "direct": true
+      },
+      {
+       "price": 74,
+       "direct": true
+      }
+     ],
+     "total": 107
+    },
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 36,
+       "direct": true
+      },
+      {
+       "price": 72,
+       "direct": true
+      }
+     ],
+     "total": 108
+    },
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 84,
+       "direct": true
+      },
+      {
+       "price": 33,
+       "direct": true
+      }
+     ],
+     "total": 117
+    },
+    {
+     "code": "RAK",
+     "name": "Marrakech",
+     "country": "Morocco",
+     "lat": 31.6295,
+     "lon": -7.9811,
+     "each": [
+      {
+       "price": 37,
+       "direct": true
+      },
+      {
+       "price": 92,
+       "direct": true
+      }
+     ],
+     "total": 129
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 78,
+       "direct": true
+      },
+      {
+       "price": 63,
+       "direct": true
+      }
+     ],
+     "total": 141
+    }
+   ],
+   "reachable": 39,
+   "directForBoth": 15
+  },
+  "nice-oslo": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "NCE",
+     "name": "Nice",
+     "lat": 43.7102,
+     "lon": 7.262
+    },
+    {
+     "code": "OSL",
+     "name": "Oslo",
+     "lat": 59.9139,
+     "lon": 10.7522
+    }
+   ],
+   "places": [
+    {
+     "code": "LON",
+     "name": "London",
+     "country": "United Kingdom",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "each": [
+      {
+       "price": 90,
+       "direct": true
+      },
+      {
+       "price": 53,
+       "direct": true
+      }
+     ],
+     "total": 143
+    },
+    {
+     "code": "KRK",
+     "name": "Krakow",
+     "country": "Poland",
+     "lat": 50.0647,
+     "lon": 19.945,
+     "each": [
+      {
+       "price": 98,
+       "direct": true
+      },
+      {
+       "price": 80,
+       "direct": true
+      }
+     ],
+     "total": 178
+    },
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "country": "France",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "each": [
+      {
+       "price": 81,
+       "direct": true
+      },
+      {
+       "price": 104,
+       "direct": true
+      }
+     ],
+     "total": 185
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 69,
+       "direct": true
+      },
+      {
+       "price": 127,
+       "direct": true
+      }
+     ],
+     "total": 196
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "country": "Spain",
+     "lat": 40.4167,
+     "lon": -3.7003,
+     "each": [
+      {
+       "price": 91,
+       "direct": true
+      },
+      {
+       "price": 114,
+       "direct": true
+      }
+     ],
+     "total": 205
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 137,
+       "direct": false
+      },
+      {
+       "price": 93,
+       "direct": false
+      }
+     ],
+     "total": 230
+    },
+    {
+     "code": "BEG",
+     "name": "Belgrade",
+     "country": "Serbia",
+     "lat": 44.7866,
+     "lon": 20.4489,
+     "each": [
+      {
+       "price": 147,
+       "direct": true
+      },
+      {
+       "price": 121,
+       "direct": true
+      }
+     ],
+     "total": 268
+    },
+    {
+     "code": "BER",
+     "name": "Berlin",
+     "country": "Germany",
+     "lat": 52.5234,
+     "lon": 13.4114,
+     "each": [
+      {
+       "price": 139,
+       "direct": true
+      },
+      {
+       "price": 141,
+       "direct": true
+      }
+     ],
+     "total": 280
+    }
+   ],
+   "reachable": 18,
+   "directForBoth": 11
+  },
+  "nice-stockholm": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "NCE",
+     "name": "Nice",
+     "lat": 43.7102,
+     "lon": 7.262
+    },
+    {
+     "code": "STO",
+     "name": "Stockholm",
+     "lat": 59.3328,
+     "lon": 18.0645
+    }
+   ],
+   "places": [
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 61,
+       "direct": true
+      },
+      {
+       "price": 63,
+       "direct": true
+      }
+     ],
+     "total": 124
+    },
+    {
+     "code": "LON",
+     "name": "London",
+     "country": "United Kingdom",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "each": [
+      {
+       "price": 98,
+       "direct": true
+      },
+      {
+       "price": 69,
+       "direct": true
+      }
+     ],
+     "total": 167
+    },
+    {
+     "code": "RAK",
+     "name": "Marrakech",
+     "country": "Morocco",
+     "lat": 31.6295,
+     "lon": -7.9811,
+     "each": [
+      {
+       "price": 76,
+       "direct": true
+      },
+      {
+       "price": 92,
+       "direct": true
+      }
+     ],
+     "total": 168
+    },
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "country": "France",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "each": [
+      {
+       "price": 70,
+       "direct": true
+      },
+      {
+       "price": 101,
+       "direct": true
+      }
+     ],
+     "total": 171
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 62,
+       "direct": true
+      },
+      {
+       "price": 109,
+       "direct": true
+      }
+     ],
+     "total": 171
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "country": "Spain",
+     "lat": 40.4167,
+     "lon": -3.7003,
+     "each": [
+      {
+       "price": 91,
+       "direct": true
+      },
+      {
+       "price": 87,
+       "direct": false
+      }
+     ],
+     "total": 178
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 137,
+       "direct": false
+      },
+      {
+       "price": 44,
+       "direct": true
+      }
+     ],
+     "total": 181
+    },
+    {
+     "code": "PRG",
+     "name": "Prague",
+     "country": "Czechia",
+     "lat": 50.0755,
+     "lon": 14.4378,
+     "each": [
+      {
+       "price": 104,
+       "direct": true
+      },
+      {
+       "price": 99,
+       "direct": false
+      }
+     ],
+     "total": 203
+    }
+   ],
+   "reachable": 23,
+   "directForBoth": 9
+  },
+  "oslo-paris": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "OSL",
+     "name": "Oslo",
+     "lat": 59.9139,
+     "lon": 10.7522
+    },
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522
+    }
+   ],
+   "places": [
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 50,
+       "direct": true
+      },
+      {
+       "price": 39,
+       "direct": true
+      }
+     ],
+     "total": 89
+    },
+    {
+     "code": "STO",
+     "name": "Stockholm",
+     "country": "Sweden",
+     "lat": 59.3328,
+     "lon": 18.0645,
+     "each": [
+      {
+       "price": 88,
+       "direct": true
+      },
+      {
+       "price": 62,
+       "direct": true
+      }
+     ],
+     "total": 150
+    },
+    {
+     "code": "ALC",
+     "name": "Alicante",
+     "country": "Spain",
+     "lat": 38.3452,
+     "lon": -0.481,
+     "each": [
+      {
+       "price": 74,
+       "direct": true
+      },
+      {
+       "price": 79,
+       "direct": true
+      }
+     ],
+     "total": 153
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 93,
+       "direct": false
+      },
+      {
+       "price": 63,
+       "direct": true
+      }
+     ],
+     "total": 156
+    },
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 45,
+       "direct": true
+      },
+      {
+       "price": 113,
+       "direct": true
+      }
+     ],
+     "total": 158
+    },
+    {
+     "code": "KRK",
+     "name": "Krakow",
+     "country": "Poland",
+     "lat": 50.0647,
+     "lon": 19.945,
+     "each": [
+      {
+       "price": 80,
+       "direct": true
+      },
+      {
+       "price": 79,
+       "direct": true
+      }
+     ],
+     "total": 159
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "country": "Spain",
+     "lat": 40.4167,
+     "lon": -3.7003,
+     "each": [
+      {
+       "price": 114,
+       "direct": true
+      },
+      {
+       "price": 72,
+       "direct": true
+      }
+     ],
+     "total": 186
+    },
+    {
+     "code": "LON",
+     "name": "London",
+     "country": "United Kingdom",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "each": [
+      {
+       "price": 126,
+       "direct": true
+      },
+      {
+       "price": 67,
+       "direct": true
+      }
+     ],
+     "total": 193
+    }
+   ],
+   "reachable": 29,
+   "directForBoth": 16
+  },
+  "oslo-rome": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "OSL",
+     "name": "Oslo",
+     "lat": 59.9139,
+     "lon": 10.7522
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "lat": 41.8905,
+     "lon": 12.4942
+    }
+   ],
+   "places": [
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 45,
+       "direct": true
+      },
+      {
+       "price": 48,
+       "direct": true
+      }
+     ],
+     "total": 93
+    },
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 50,
+       "direct": true
+      },
+      {
+       "price": 76,
+       "direct": false
+      }
+     ],
+     "total": 126
+    },
+    {
+     "code": "LON",
+     "name": "London",
+     "country": "United Kingdom",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "each": [
+      {
+       "price": 77,
+       "direct": true
+      },
+      {
+       "price": 57,
+       "direct": true
+      }
+     ],
+     "total": 134
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 93,
+       "direct": false
+      },
+      {
+       "price": 45,
+       "direct": true
+      }
+     ],
+     "total": 138
+    },
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "country": "France",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "each": [
+      {
+       "price": 104,
+       "direct": true
+      },
+      {
+       "price": 57,
+       "direct": true
+      }
+     ],
+     "total": 161
+    },
+    {
+     "code": "BUH",
+     "name": "Bucharest",
+     "country": "Romania",
+     "lat": 44.4377,
+     "lon": 26.0974,
+     "each": [
+      {
+       "price": 107,
+       "direct": true
+      },
+      {
+       "price": 60,
+       "direct": true
+      }
+     ],
+     "total": 167
+    },
+    {
+     "code": "AGP",
+     "name": "Malaga",
+     "country": "Spain",
+     "lat": 36.7196,
+     "lon": -4.42,
+     "each": [
+      {
+       "price": 118,
+       "direct": true
+      },
+      {
+       "price": 52,
+       "direct": true
+      }
+     ],
+     "total": 170
+    },
+    {
+     "code": "GDN",
+     "name": "Gdansk",
+     "country": "Poland",
+     "lat": 54.352,
+     "lon": 18.6466,
+     "each": [
+      {
+       "price": 69,
+       "direct": true
+      },
+      {
+       "price": 117,
+       "direct": true
+      }
+     ],
+     "total": 186
+    }
+   ],
+   "reachable": 27,
+   "directForBoth": 11
+  },
+  "paris-rome": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "lat": 41.8905,
+     "lon": 12.4942
+    }
+   ],
+   "places": [
+    {
+     "code": "VLC",
+     "name": "Valencia",
+     "country": "Spain",
+     "lat": 39.4699,
+     "lon": -0.3763,
+     "each": [
+      {
+       "price": 47,
+       "direct": true
+      },
+      {
+       "price": 38,
+       "direct": true
+      }
+     ],
+     "total": 85
+    },
+    {
+     "code": "CTA",
+     "name": "Catania",
+     "country": "Italy",
+     "lat": 37.5079,
+     "lon": 15.083,
+     "each": [
+      {
+       "price": 57,
+       "direct": true
+      },
+      {
+       "price": 32,
+       "direct": true
+      }
+     ],
+     "total": 89
+    },
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 60,
+       "direct": true
+      },
+      {
+       "price": 42,
+       "direct": true
+      }
+     ],
+     "total": 102
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 59,
+       "direct": true
+      },
+      {
+       "price": 46,
+       "direct": true
+      }
+     ],
+     "total": 105
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 63,
+       "direct": true
+      },
+      {
+       "price": 45,
+       "direct": true
+      }
+     ],
+     "total": 108
+    },
+    {
+     "code": "PMO",
+     "name": "Palermo",
+     "country": "Italy",
+     "lat": 38.1157,
+     "lon": 13.3615,
+     "each": [
+      {
+       "price": 79,
+       "direct": false
+      },
+      {
+       "price": 30,
+       "direct": true
+      }
+     ],
+     "total": 109
+    },
+    {
+     "code": "VCE",
+     "name": "Venice",
+     "country": "Italy",
+     "lat": 45.4408,
+     "lon": 12.3155,
+     "each": [
+      {
+       "price": 35,
+       "direct": true
+      },
+      {
+       "price": 75,
+       "direct": false
+      }
+     ],
+     "total": 110
+    },
+    {
+     "code": "RAK",
+     "name": "Marrakech",
+     "country": "Morocco",
+     "lat": 31.6295,
+     "lon": -7.9811,
+     "each": [
+      {
+       "price": 46,
+       "direct": true
+      },
+      {
+       "price": 68,
+       "direct": true
+      }
+     ],
+     "total": 114
+    }
+   ],
+   "reachable": 45,
+   "directForBoth": 24
+  },
+  "paris-stockholm": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522
+    },
+    {
+     "code": "STO",
+     "name": "Stockholm",
+     "lat": 59.3328,
+     "lon": 18.0645
+    }
+   ],
+   "places": [
+    {
+     "code": "DUB",
+     "name": "Dublin",
+     "country": "Ireland",
+     "lat": 53.3498,
+     "lon": -6.2603,
+     "each": [
+      {
+       "price": 45,
+       "direct": true
+      },
+      {
+       "price": 42,
+       "direct": true
+      }
+     ],
+     "total": 87
+    },
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 60,
+       "direct": true
+      },
+      {
+       "price": 33,
+       "direct": true
+      }
+     ],
+     "total": 93
+    },
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 39,
+       "direct": true
+      },
+      {
+       "price": 72,
+       "direct": true
+      }
+     ],
+     "total": 111
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 55,
+       "direct": true
+      },
+      {
+       "price": 65,
+       "direct": true
+      }
+     ],
+     "total": 120
+    },
+    {
+     "code": "BUD",
+     "name": "Budapest",
+     "country": "Hungary",
+     "lat": 47.4984,
+     "lon": 19.0408,
+     "each": [
+      {
+       "price": 75,
+       "direct": true
+      },
+      {
+       "price": 46,
+       "direct": true
+      }
+     ],
+     "total": 121
+    },
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "country": "Italy",
+     "lat": 41.8905,
+     "lon": 12.4942,
+     "each": [
+      {
+       "price": 67,
+       "direct": true
+      },
+      {
+       "price": 55,
+       "direct": true
+      }
+     ],
+     "total": 122
+    },
+    {
+     "code": "RIX",
+     "name": "Riga",
+     "country": "Latvia",
+     "lat": 56.9496,
+     "lon": 24.1052,
+     "each": [
+      {
+       "price": 109,
+       "direct": false
+      },
+      {
+       "price": 34,
+       "direct": true
+      }
+     ],
+     "total": 143
+    },
+    {
+     "code": "PMI",
+     "name": "Palma",
+     "country": "Spain",
+     "lat": 39.5696,
+     "lon": 2.6502,
+     "each": [
+      {
+       "price": 60,
+       "direct": true
+      },
+      {
+       "price": 95,
+       "direct": true
+      }
+     ],
+     "total": 155
+    }
+   ],
+   "reachable": 40,
+   "directForBoth": 13
+  },
+  "rome-stockholm": {
+   "updated": "2026-12-06",
+   "homes": [
+    {
+     "code": "ROM",
+     "name": "Rome",
+     "lat": 41.8905,
+     "lon": 12.4942
+    },
+    {
+     "code": "STO",
+     "name": "Stockholm",
+     "lat": 59.3328,
+     "lon": 18.0645
+    }
+   ],
+   "places": [
+    {
+     "code": "WAW",
+     "name": "Warsaw",
+     "country": "Poland",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "each": [
+      {
+       "price": 33,
+       "direct": true
+      },
+      {
+       "price": 33,
+       "direct": true
+      }
+     ],
+     "total": 66
+    },
+    {
+     "code": "GDN",
+     "name": "Gdansk",
+     "country": "Poland",
+     "lat": 54.352,
+     "lon": 18.6466,
+     "each": [
+      {
+       "price": 62,
+       "direct": true
+      },
+      {
+       "price": 24,
+       "direct": true
+      }
+     ],
+     "total": 86
+    },
+    {
+     "code": "LON",
+     "name": "London",
+     "country": "United Kingdom",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "each": [
+      {
+       "price": 57,
+       "direct": true
+      },
+      {
+       "price": 40,
+       "direct": true
+      }
+     ],
+     "total": 97
+    },
+    {
+     "code": "BCN",
+     "name": "Barcelona",
+     "country": "Spain",
+     "lat": 41.3879,
+     "lon": 2.1699,
+     "each": [
+      {
+       "price": 46,
+       "direct": true
+      },
+      {
+       "price": 63,
+       "direct": true
+      }
+     ],
+     "total": 109
+    },
+    {
+     "code": "TIA",
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187,
+     "each": [
+      {
+       "price": 60,
+       "direct": true
+      },
+      {
+       "price": 50,
+       "direct": true
+      }
+     ],
+     "total": 110
+    },
+    {
+     "code": "PAR",
+     "name": "Paris",
+     "country": "France",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "each": [
+      {
+       "price": 57,
+       "direct": true
+      },
+      {
+       "price": 66,
+       "direct": true
+      }
+     ],
+     "total": 123
+    },
+    {
+     "code": "MAD",
+     "name": "Madrid",
+     "country": "Spain",
+     "lat": 40.4167,
+     "lon": -3.7003,
+     "each": [
+      {
+       "price": 53,
+       "direct": true
+      },
+      {
+       "price": 87,
+       "direct": false
+      }
+     ],
+     "total": 140
+    },
+    {
+     "code": "MIL",
+     "name": "Milan",
+     "country": "Italy",
+     "lat": 45.4637,
+     "lon": 9.1882,
+     "each": [
+      {
+       "price": 76,
+       "direct": false
+      },
+      {
+       "price": 72,
+       "direct": true
+      }
+     ],
+     "total": 148
+    }
+   ],
+   "reachable": 38,
+   "directForBoth": 16
+  }
+ }
+}

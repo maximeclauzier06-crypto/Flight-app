@@ -4,8 +4,40 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://halfwaytrips.com/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://halfwaytrips.com/how-it-works.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://halfwaytrips.com/destinations.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://halfwaytrips.com/destinations.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://halfwaytrips.com/about.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://halfwaytrips.com/privacy.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://halfwaytrips.com/contact.html</loc><lastmod>2026-11-28</lastmod></url>
+  <!-- City pairs: written by tools/city-pairs.mjs -->
+  <url><loc>https://halfwaytrips.com/city-pairs.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/berlin-london.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/berlin-madrid.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/berlin-nice.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/berlin-oslo.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/berlin-paris.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/berlin-rome.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/berlin-stockholm.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/brussels-madrid.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/brussels-nice.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/brussels-oslo.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/brussels-rome.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/brussels-stockholm.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/london-madrid.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/london-nice.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/london-oslo.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/london-rome.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/london-stockholm.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/madrid-nice.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/madrid-oslo.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/madrid-paris.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/madrid-rome.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/madrid-stockholm.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/nice-oslo.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/nice-stockholm.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/oslo-paris.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/oslo-rome.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/paris-rome.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/paris-stockholm.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://halfwaytrips.com/meet/rome-stockholm.html</loc><lastmod>2026-12-06</lastmod></url>
+  <!-- end of city pairs -->
 </urlset>
