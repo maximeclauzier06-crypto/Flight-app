@@ -730,10 +730,13 @@ button, input, select { font-family: inherit; }
 .tr-bottom .book-btn { padding: 7px 18px; }
 .tp-gap { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); font-size: 12px; font-weight: 800; }
 .tp-fine { margin: 0 6px; color: var(--soft); font-size: 11.5px; line-height: 1.5; text-align: center; }
-.tp-placeholder {
-  padding: 22px; border: 1.5px dashed var(--pill-border); border-radius: 20px;
-  background: var(--tint-strong); color: var(--soft); font-size: 14px; text-align: center;
-}
+/* "Where to stay": coming soon (app.js staySoonHtml) — a slim card, the bed, the words, the pill */
+.tp-stay { display: flex; align-items: center; gap: 16px; }
+.tp-stay > div { flex: 1; min-width: 0; }
+.tp-stay h3 { font-size: 20px; }
+.tp-stay .tp-sub { margin: 0; }
+.tp-stay-icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--tint-strong); color: var(--accent); }
+.tp-soon { flex: none; padding: 5px 12px; border-radius: 999px; background: var(--tint-strong); border: 1px solid var(--pill-border); color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; white-space: nowrap; }
 
 /* ---------- A good place (after "Choose dates"): 1 choose dates, 2 the live prices ---------- */
 
@@ -1415,6 +1418,11 @@ body:has(.home-more) .page-footer { margin-top: 0; }
   .tr-price { font-size: 18px; }
   .tr-bottom .book-btn { padding: 6px 16px; }
   .tp-fine { font-size: 11px; }
+  /* "Where to stay": the pill goes under the words, so the title keeps its width */
+  .tp-stay { flex-wrap: wrap; align-items: flex-start; gap: 8px 12px; }
+  .tp-stay > div { flex-basis: calc(100% - 52px); }
+  .tp-stay-icon { width: 40px; height: 40px; border-radius: 12px; }
+  .tp-soon { margin-left: 52px; padding: 4px 10px; font-size: 10px; }
   /* a good place's cards: only dates (no times), so there and home stay side by side */
   .tr-legs.tr-dates { display: grid; gap: 12px; }
   .tr-dates .tr-leg { display: block; padding: 0; border: 0; }

@@ -1930,6 +1930,24 @@ function tripFlightHtml(leg, i, n, t) {
     </div>`;
 }
 
+// "Where to stay", on a trip's page and a good place's: hotels are coming (the
+// partner isn't chosen yet — Kayak, or Booking.com once the site has more
+// visitors). Until then a slim card that says so; later, the same card gets a
+// button to that partner's hotels for the place and dates.
+const BED_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14M3 15h18M21 19v-6a3 3 0 0 0-3-3h-8v5"></path><circle cx="6.8" cy="11.6" r="1.8"></circle></svg>';
+
+function staySoonHtml(placeName) {
+  return `
+    <section class="tp-card tp-stay">
+      <span class="tp-stay-icon">${BED_ICON}</span>
+      <div>
+        <h3>Where to stay in ${esc(placeName)}</h3>
+        <p class="tp-sub">Hotels for your dates are on their way — soon you'll find them right here.</p>
+      </div>
+      <span class="tp-soon">Coming soon</span>
+    </section>`;
+}
+
 // "You land 36 min apart" (two of you) / "You all land within 1 h 10" — in the banner
 function gapPillHtml(t) {
   if (t.arrivalGapHours == null) return "";
@@ -1960,12 +1978,7 @@ function tripPageHtml(t) {
       <div class="tp-rows">${t.travelers.map((leg, i) => tripFlightHtml(leg, i, n, t)).join("")}</div>
     </section>
 
-    <!-- Room for what goes with the trip: hotels for these dates, offers... -->
-    <section class="tp-card">
-      <h3>Where to stay in ${esc(t.name)}</h3>
-      <p class="tp-sub">${dateRange(t.departDate, t.returnDate)} · ${nightsLabel(t.nights)} · ${travellersLabel(people)}</p>
-      <div class="tp-placeholder">Hotel ideas for these dates will appear here.</div>
-    </section>
+    ${staySoonHtml(t.name)}
 
     <!-- The small print, at the end of the page (nothing under the flights) -->
     <p class="tp-fine">Landing times and flight lengths are estimates. Prices come from recent searches, so the live price on Aviasales can be a little different. You book directly on Aviasales; if you book through these buttons we may earn a small commission, at no extra cost to you.</p>`;
@@ -2178,12 +2191,7 @@ function placePageHtml() {
       <p class="pp-tip">Tip: open ${n === 2 ? "both" : "them all"} before booking, to check you can land close together. If the times don't suit you ${words.both}, come back and pick another ${v.stay === "dates" ? "day" : stayText.unit}.</p>
     </section>
 
-    <!-- Room for what goes with the trip: hotels for these dates, offers... -->
-    <section class="tp-card">
-      <h3>Where to stay in ${esc(g.destinationName)}</h3>
-      <p class="tp-sub">${d ? `${dateRange(d.departDate, d.returnDate)} · ${nightsLabel(daysBetween(d.departDate, d.returnDate))} · ` : ""}${travellersLabel(people)}</p>
-      <div class="tp-placeholder">Hotel ideas for these dates will appear here.</div>
-    </section>
+    ${staySoonHtml(g.destinationName)}
 
     <!-- The small print, at the end of the page (as on a trip's page) -->
     <p class="tp-fine">Prices come from recent searches, so the live price on Aviasales can be different. You book directly on Aviasales; if you book through these buttons we may earn a small commission, at no extra cost to you.</p>`;

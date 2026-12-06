@@ -75,7 +75,7 @@ The page talks to the Supabase function below, so you need internet.
 
 The live site is published by GitHub Pages from the `main` branch: every push
 updates it within a few minutes. Browsers may keep a file for 10 minutes, so
-`index.html` links our files with a version (`styles.css?v=2026-12-06.2`): change
+`index.html` links our files with a version (`styles.css?v=2026-12-06.3`): change
 that date in all its links (and in the other pages') whenever `styles.css`, `auth.js`, `geo.js` or `app.js`
 change, so nobody gets the new page with an old stylesheet. The `CNAME` file holds the domain
 (`halfwaytrips.com`, bought separately); its DNS points to GitHub Pages.
@@ -254,7 +254,7 @@ So the real request happens on a small server we control instead:
    add anything.)
 
 6. **Booking links (how the site earns):** pressing **Select** on a result
-   opens the trip page (everyone's flights, "where to stay", and room for
+   opens the trip page (everyone's flights, "where to stay" — for now a "coming soon" card, `staySoonHtml` in app.js, until a hotel partner is chosen: Kayak, or Booking.com once the site has enough visitors — and room for
    more), where every traveller gets a **Book on Aviasales** button. When
    pressed, the function turns that
    Aviasales search into your Travelpayouts **partner link**, so a booking
