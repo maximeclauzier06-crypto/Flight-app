@@ -699,17 +699,10 @@ button, input, select { font-family: inherit; }
 .tp-card { padding: 24px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(var(--shadow), 0.14); }
 .tp-card h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 24px; font-weight: 600; }
 .tp-sub { margin: 0 0 14px; color: var(--soft); font-size: 14px; }
-.tp-flight { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); }
-.tp-route { margin-top: 4px; font-family: var(--font-display); font-size: 20px; font-weight: 600; }
-.tp-legs { margin-top: 6px; color: var(--soft); font-size: 13px; line-height: 1.7; }
-.tp-legs strong { color: var(--ink); font-weight: 800; }
-.tp-legs sup { color: var(--accent); font-size: 10px; font-weight: 800; }
-.tp-buy { text-align: right; }
 .tp-price { font-family: var(--font-display); font-size: 26px; font-weight: 700; line-height: 1; }
 .tp-price-sub { margin: 3px 0 10px; color: var(--soft); font-size: 12px; }
 .book-btn.is-primary { padding: 10px 18px; border-color: var(--action); background: var(--action); color: var(--action-ink); font-size: 14px; }
 .book-btn.is-primary:hover { border-color: var(--action-hover); background: var(--action-hover); }
-.tp-disclosure { margin: 14px 0 0; color: var(--soft); font-size: 12px; }
 
 /* A trip's flights: one card per traveller (app.js tripFlightHtml) — who and
    their price on top, out and back side by side ("15:00 ✈ 18:43", the
@@ -720,6 +713,7 @@ button, input, select { font-family: inherit; }
 .tr-top, .tr-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .tr-price { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.1; text-align: right; white-space: nowrap; }
 .tr-price small { display: block; color: var(--soft); font-family: var(--font-body); font-size: 11px; font-weight: 600; }
+.tr-from { color: var(--soft); font-family: var(--font-body); font-size: 12px; font-weight: 700; } /* a good place: "from 809 kr" */
 .tr-legs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 8px 0 10px; }
 /* "TO KRAKÓW · Fri Dec 11" over the times (phones: on the left, see below) */
 .tr-what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
@@ -778,7 +772,7 @@ button, input, select { font-family: inherit; }
 .pp-note { margin-top: 12px; margin-bottom: 0; color: var(--soft); font-size: 13px; }
 .pp-note.is-error { color: #A8431F; }
 .pp-loading { margin: 0; padding: 18px 0; color: var(--soft); font-size: 14px; }
-.pp-tip { margin-top: 6px; margin-bottom: 0; padding: 12px 14px; border-radius: 12px; background: var(--tint-strong); color: var(--soft); font-size: 12px; line-height: 1.55; }
+.pp-tip { margin-top: 10px; margin-bottom: 0; padding: 12px 14px; border-radius: 12px; background: var(--tint-strong); color: var(--soft); font-size: 12px; line-height: 1.55; }
 
 /* ---------- The map: behind the whole page on wide screens ---------- */
 
@@ -1003,49 +997,49 @@ body:has(.home-more) .page-footer { margin-top: 0; }
    as tall as the list beside it. Pointing at a city lights its row and its dot
    and moves the two routes there (city-pairs.js). Phones: the live search
    first, then the map and the list, the key numbers last. */
-.pp-flow { display: flex; flex-direction: column; }
-.pp-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); gap: 14px; margin: 0 0 18px; }
-.pp-fact { padding: 16px 18px; border-radius: 18px; background: var(--tint); }
-.pp-fact b { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.1; }
-.pp-fact span { color: var(--soft); font-size: 14px; }
-.pp-live { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px 16px 22px; border-radius: 18px; background: rgba(242, 179, 61, 0.22); }
-.pp-live b { display: block; font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.15; }
-.pp-live span { color: var(--soft); font-size: 14px; }
-.doc .pp-intro { margin: 0; }
-.pp-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
-.pp-map-box { position: relative; min-height: 460px; border-radius: 22px; overflow: hidden; background: var(--map-sea); }
-.pp-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.pp-map .land { fill: var(--map-land); }
-.pp-map .borders { fill: none; stroke: var(--map-borders); stroke-width: 0.8; }
-.pp-map text { font-family: var(--font-body); font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: var(--map-land); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
-.pp-map .pin-n { fill: var(--action-ink); stroke: none; }
-.doc .pp-map a.pin { text-decoration: none; }
-.pp-map .pin { cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform 0.15s; }
-.pp-map .pin.on { transform: scale(1.35); }
-.pp-route { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.1 6; transition: d 0.25s ease; }
-.pp-route.c0 { stroke: var(--c0); }
-.pp-route.c1 { stroke: var(--c1); }
-.pp-home.c0 { fill: var(--c0); }
-.pp-home.c1 { fill: var(--c1); }
-.pp-meet { fill: var(--action); }
-.pp-meet-halo { fill: var(--action); opacity: 0.3; }
-.pp-list { margin: 0; padding: 0; list-style: none; }
-.doc .pp-list li { display: grid; grid-template-columns: 30px 1fr auto; gap: 2px 12px; align-items: baseline; margin: 0; padding: 12px 10px; border-bottom: 1px solid var(--line); transition: background 0.15s; }
-@media (hover: hover) { .doc .pp-list li.on { background: var(--row-hover); } }
-.pp-n { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--action); color: var(--action-ink); font-size: 12px; font-weight: 800; }
-.pp-list strong { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
-.pp-list strong small { margin-left: 6px; color: var(--soft); font-family: var(--font-body); font-size: 13px; font-weight: 400; }
-.pp-sum { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
-.pp-sub { grid-column: 2 / 3; color: var(--soft); font-size: 13.5px; }
-.pp-dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; }
-.pp-dot.c0 { background: var(--c0); }
-.pp-dot.c1 { background: var(--c1); }
-.doc .pp-list a.pp-go { grid-column: 3; justify-self: end; font-size: 13.5px; white-space: nowrap; }
-.doc .pp-note { margin-top: 18px; }
-.pp-pairs { display: flex; flex-wrap: wrap; gap: 10px; }
-.doc .pp-pairs a { padding: 8px 14px; border: 1px solid var(--pill-border); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; }
-.doc .pp-pairs a:hover { border-color: var(--accent); }
-.doc .pp-pairs a.pp-all { border-color: transparent; color: var(--accent); }
+.cp-flow { display: flex; flex-direction: column; }
+.cp-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); gap: 14px; margin: 0 0 18px; }
+.cp-fact { padding: 16px 18px; border-radius: 18px; background: var(--tint); }
+.cp-fact b { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.1; }
+.cp-fact span { color: var(--soft); font-size: 14px; }
+.cp-live { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px 16px 22px; border-radius: 18px; background: rgba(242, 179, 61, 0.22); }
+.cp-live b { display: block; font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.15; }
+.cp-live span { color: var(--soft); font-size: 14px; }
+.doc .cp-intro { margin: 0; }
+.cp-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
+.cp-map-box { position: relative; min-height: 460px; border-radius: 22px; overflow: hidden; background: var(--map-sea); }
+.cp-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cp-map .land { fill: var(--map-land); }
+.cp-map .borders { fill: none; stroke: var(--map-borders); stroke-width: 0.8; }
+.cp-map text { font-family: var(--font-body); font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: var(--map-land); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.cp-map .pin-n { fill: var(--action-ink); stroke: none; }
+.doc .cp-map a.pin { text-decoration: none; }
+.cp-map .pin { cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform 0.15s; }
+.cp-map .pin.on { transform: scale(1.35); }
+.cp-route { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.1 6; transition: d 0.25s ease; }
+.cp-route.c0 { stroke: var(--c0); }
+.cp-route.c1 { stroke: var(--c1); }
+.cp-home.c0 { fill: var(--c0); }
+.cp-home.c1 { fill: var(--c1); }
+.cp-meet { fill: var(--action); }
+.cp-meet-halo { fill: var(--action); opacity: 0.3; }
+.cp-list { margin: 0; padding: 0; list-style: none; }
+.doc .cp-list li { display: grid; grid-template-columns: 30px 1fr auto; gap: 2px 12px; align-items: baseline; margin: 0; padding: 12px 10px; border-bottom: 1px solid var(--line); transition: background 0.15s; }
+@media (hover: hover) { .doc .cp-list li.on { background: var(--row-hover); } }
+.cp-n { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--action); color: var(--action-ink); font-size: 12px; font-weight: 800; }
+.cp-list strong { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+.cp-list strong small { margin-left: 6px; color: var(--soft); font-family: var(--font-body); font-size: 13px; font-weight: 400; }
+.cp-sum { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+.cp-sub { grid-column: 2 / 3; color: var(--soft); font-size: 13.5px; }
+.cp-dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; }
+.cp-dot.c0 { background: var(--c0); }
+.cp-dot.c1 { background: var(--c1); }
+.doc .cp-list a.cp-go { grid-column: 3; justify-self: end; font-size: 13.5px; white-space: nowrap; }
+.doc .cp-note { margin-top: 18px; }
+.cp-pairs { display: flex; flex-wrap: wrap; gap: 10px; }
+.doc .cp-pairs a { padding: 8px 14px; border: 1px solid var(--pill-border); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; }
+.doc .cp-pairs a:hover { border-color: var(--accent); }
+.doc .cp-pairs a.cp-all { border-color: transparent; color: var(--accent); }
 
 /* The Account page (account.html): signing in by email, then your saved trips */
 .acc button.btn { border: 0; cursor: pointer; font-family: inherit; }
@@ -1421,8 +1415,10 @@ body:has(.home-more) .page-footer { margin-top: 0; }
   .tr-price { font-size: 18px; }
   .tr-bottom .book-btn { padding: 6px 16px; }
   .tp-fine { font-size: 11px; }
-  .tp-flight { grid-template-columns: minmax(0, 1fr); }
-  .tp-buy { text-align: left; }
+  /* a good place's cards: only dates (no times), so there and home stay side by side */
+  .tr-legs.tr-dates { display: grid; gap: 12px; }
+  .tr-dates .tr-leg { display: block; padding: 0; border: 0; }
+  .tp-gap { white-space: nowrap; }
   .alts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .map-hint, .map-legend { display: none; }
 
@@ -1499,21 +1495,21 @@ body:has(.home-more) .page-footer { margin-top: 0; }
   .ab-values h2 { font-size: 23px; }
 
   /* City-pair pages: the live search first, then the map and the list, the
-     key numbers last (.pp-top lets its boxes join the page's own order) */
-  .pp-top { display: contents; }
-  .pp-live { order: 0; flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 28px; padding: 18px; }
-  .pp-live .btn { justify-content: center; }
-  .doc .pp-h2 { order: 1; margin-top: 0; }
-  .pp-split { order: 2; grid-template-columns: 1fr; gap: 10px; }
-  .pp-map-box { min-height: 0; aspect-ratio: 4 / 3.6; }
-  .doc .pp-list li { padding: 12px 2px; }
-  .pp-wide { display: none; }
-  .pp-fact { order: 3; display: flex; align-items: baseline; gap: 10px; margin-top: 8px; padding: 12px 16px; }
-  .pp-fact:first-child { margin-top: 26px; }
-  .pp-fact b { font-size: 22px; flex: none; }
-  .doc .pp-intro { order: 4; margin-top: 14px; font-size: 16px; }
-  .pp-pairs { gap: 8px; }
-  .doc .pp-pairs a { padding: 6px 11px; font-size: 13px; }
+     key numbers last (.cp-top lets its boxes join the page's own order) */
+  .cp-top { display: contents; }
+  .cp-live { order: 0; flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 28px; padding: 18px; }
+  .cp-live .btn { justify-content: center; }
+  .doc .cp-h2 { order: 1; margin-top: 0; }
+  .cp-split { order: 2; grid-template-columns: 1fr; gap: 10px; }
+  .cp-map-box { min-height: 0; aspect-ratio: 4 / 3.6; }
+  .doc .cp-list li { padding: 12px 2px; }
+  .cp-wide { display: none; }
+  .cp-fact { order: 3; display: flex; align-items: baseline; gap: 10px; margin-top: 8px; padding: 12px 16px; }
+  .cp-fact:first-child { margin-top: 26px; }
+  .cp-fact b { font-size: 22px; flex: none; }
+  .doc .cp-intro { order: 4; margin-top: 14px; font-size: 16px; }
+  .cp-pairs { gap: 8px; }
+  .doc .cp-pairs a { padding: 6px 11px; font-size: 13px; }
 
   /* The map: not under the list (nobody would scroll that far) — the "Map"
      button at the bottom of the screen opens it full screen instead */

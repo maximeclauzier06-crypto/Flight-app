@@ -2145,21 +2145,20 @@ function placePageHtml() {
   const n = g.travelers.length;
   const words = groupWords(n);
   const people = g.travelers.reduce((sum, t) => sum + t.count, 0);
-  const labels = state.origins.map((o) => o.label);
-  const fromLine = g.travelers.map((t, i) => `${esc(labels[i] ?? t.origin)} from ${formatPrice(t.price, state.currency)}`).join(" · ");
-  const direct = g.directForAll ? ` · direct flights from ${labels.length === 2 ? `${esc(labels[0])} and from ${esc(labels[1])}` : `all ${labels.length} cities`}` : "";
   const stayText = stayWords({ tripType: v.stay, nights: Number(state.lastSearch.params.nights) });
   const d = chosenDates();
 
+  // The same banner as a trip's page: the place on the left, the price on the right.
   return `
     <div class="tp-topbar"><button type="button" class="back-link" id="trip-back">← Back to results</button>${pageActionsHtml()}</div>
-    <div class="tp-head">
+    <div class="tp-head tp-head-trip">
       <div>
         <div class="hero-badge">A GOOD PLACE FOR ${words.you.toUpperCase()}</div>
         <h2>${esc(g.destinationName)}</h2>
-        <div class="tp-country">${esc(g.country)}${direct}</div>
+        <div class="tp-country">${esc(g.country)}</div>
+        ${g.directForAll ? `<div class="tp-gap">${PLANE_RIGHT}Direct for ${words.you}</div>` : ""}
       </div>
-      <div class="tp-total"><span>together, usually from</span><strong>${formatPrice(g.total, state.currency)}</strong><span>${fromLine}</span></div>
+      <div class="tp-total"><span>usually from</span><strong>${formatPrice(g.total, state.currency)}</strong><span>in total, for ${peopleLabel(people)}</span></div>
     </div>
 
     <section class="tp-card pp-step">
@@ -2175,9 +2174,8 @@ function placePageHtml() {
     <section class="tp-card pp-step">
       <div class="pp-step-head"><span class="pp-num">2</span><h3>See the live prices and book</h3></div>
       <p class="pp-sub">Aviasales searches the airlines right now, for exactly these dates — you see the real flights and prices, and each of you books their own.</p>
-      ${d ? g.travelers.map((t, i) => placeFlightHtml(t, i, d)).join("") : `<p class="pp-note">Choose your dates above first.</p>`}
+      ${d ? `<div class="tp-rows">${g.travelers.map((t, i) => placeFlightHtml(t, i, d)).join("")}</div>` : `<p class="pp-note">Choose your dates above first.</p>`}
       <p class="pp-tip">Tip: open ${n === 2 ? "both" : "them all"} before booking, to check you can land close together. If the times don't suit you ${words.both}, come back and pick another ${v.stay === "dates" ? "day" : stayText.unit}.</p>
-      <p class="tp-disclosure">If you book through these buttons we may earn a small commission, at no extra cost to you.</p>
     </section>
 
     <!-- Room for what goes with the trip: hotels for these dates, offers... -->
@@ -2185,7 +2183,10 @@ function placePageHtml() {
       <h3>Where to stay in ${esc(g.destinationName)}</h3>
       <p class="tp-sub">${d ? `${dateRange(d.departDate, d.returnDate)} · ${nightsLabel(daysBetween(d.departDate, d.returnDate))} · ` : ""}${travellersLabel(people)}</p>
       <div class="tp-placeholder">Hotel ideas for these dates will appear here.</div>
-    </section>`;
+    </section>
+
+    <!-- The small print, at the end of the page (as on a trip's page) -->
+    <p class="tp-fine">Prices come from recent searches, so the live price on Aviasales can be different. You book directly on Aviasales; if you book through these buttons we may earn a small commission, at no extra cost to you.</p>`;
 }
 
 // Weekend · Long weekend · A week — plus "Your dates" / "5 nights" when the search was for those.
@@ -2246,27 +2247,30 @@ const addDaysIso = (dateStr, days) => {
   return date.toISOString().slice(0, 10);
 };
 
-// One traveller: their route on the chosen dates, an idea of the price, and
-// the button to Aviasales' live prices (the partner link, section 7c).
+// One traveller, one card — the same card as on a trip's page: who and an idea
+// of their price on top ("from 809 kr": the cheapest seen around the chosen
+// dates, or usually), the flight there and home with their dates (no times:
+// Aviasales shows the real flights), and the button to Aviasales' live prices
+// (the partner link, section 7c).
 function placeFlightHtml(t, i, d) {
   const v = placeView;
   const n = v.place.travelers.length;
   const info = state.origins[i] ?? {};
   const name = i === 0 ? `You · ${info.label}` : n === 2 ? `Them · ${info.label}` : info.label;
   const around = v.custom ? null : v.answer?.windows[v.window]?.each?.[i];
-  const price = around
-    ? `around these dates from <b>${formatPrice(around.price, state.currency)}</b>`
-    : `usually from <b>${formatPrice(t.price, state.currency)}</b>`;
-  const seats = t.count > 1 ? ` per person · ${t.count} seats` : "";
+  const each = around ? around.price : t.price;
+  const under = [t.count > 1 && `${t.count} × ${formatPrice(each, state.currency)}`, !around && "usually"].filter(Boolean).join(" · ");
+  const what = (label, dateIso) => `<div class="tr-leg"><div class="tr-what"><span class="tr-label">${label}</span><span class="tr-date">${dayLabel(dateIso)}</span></div></div>`;
   return `
-    <div class="tp-flight">
-      <div>
-        <div class="traveler-head"><span class="dot dot-${i % 8}"></span><span class="who">${esc(name)}</span></div>
-        <div class="tp-route">${esc(info.label)} → ${esc(v.place.destinationName)}</div>
-        <div class="tp-legs">${dayLabel(d.departDate)} → ${dayLabel(d.returnDate)} · ${price}${seats}${t.direct ? " · direct flights exist" : ""}</div>
+    <div class="tp-row">
+      <div class="tr-top">
+        <span class="traveler-head"><span class="dot dot-${i % 8}"></span><span class="who">${esc(name)}</span></span>
+        <span class="tr-price"><span class="tr-from">from</span> ${formatPrice(each * t.count, state.currency)}${under ? `<small>${under}</small>` : ""}</span>
       </div>
-      <div class="tp-buy">
-        <button type="button" class="book-btn is-primary" data-kind="good-place" data-from="${esc(info.code ?? t.origin)}" data-to="${esc(v.place.destination)}" data-depart="${esc(d.departDate)}" data-return="${esc(d.returnDate)}" data-adults="${t.count}">See live prices on Aviasales<span class="book-arrow" aria-hidden="true">↗</span></button>
+      <div class="tr-legs tr-dates">${what(`To ${esc(v.place.destinationName)}`, d.departDate)}${what("Back home", d.returnDate)}</div>
+      <div class="tr-bottom">
+        <span class="tr-meta">${t.direct ? `<span class="direct">Direct flights exist</span>` : ""}</span>
+        <button type="button" class="book-btn is-primary" aria-label="See live prices on Aviasales${t.count > 1 ? ` for ${t.count} seats` : ""}" data-kind="good-place" data-from="${esc(info.code ?? t.origin)}" data-to="${esc(v.place.destination)}" data-depart="${esc(d.departDate)}" data-return="${esc(d.returnDate)}" data-adults="${t.count}">See live prices<span class="book-arrow" aria-hidden="true">↗</span></button>
       </div>
     </div>`;
 }

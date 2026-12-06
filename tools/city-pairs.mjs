@@ -180,17 +180,17 @@ function pairPage(pair, d, related) {
     : { n: d.reachable, words: "places you can both fly to" };
   const directWords = (p) => {
     const [x, y] = p.each.map((e) => e.direct);
-    if (x && y) return ` · direct<span class="pp-wide"> from both</span>`;
+    if (x && y) return ` · direct<span class="cp-wide"> from both</span>`;
     if (x || y) return ` · direct from ${esc((x ? A : B).name)}`;
     return "";
   };
   const rows = d.places.map((p, i) => `
             <li data-n="${i + 1}">
-              <span class="pp-n">${i + 1}</span>
+              <span class="cp-n">${i + 1}</span>
               <strong>${esc(p.name)}<small>${esc(p.country)}</small></strong>
-              <span class="pp-sum">${eur(p.total)}</span>
-              <span class="pp-sub"><i class="pp-dot c0"></i>${eur(p.each[0].price)} · <i class="pp-dot c1"></i>${eur(p.each[1].price)}${directWords(p)}</span>
-              <a class="pp-go" href="${esc(datesHref(d.homes, p))}" data-umami-event="city-pair-dates" data-umami-event-pair="${pair.slug}" data-umami-event-to="${p.code}">Compare dates →</a>
+              <span class="cp-sum">${eur(p.total)}</span>
+              <span class="cp-sub"><i class="cp-dot c0"></i>${eur(p.each[0].price)} · <i class="cp-dot c1"></i>${eur(p.each[1].price)}${directWords(p)}</span>
+              <a class="cp-go" href="${esc(datesHref(d.homes, p))}" data-umami-event="city-pair-dates" data-umami-event-pair="${pair.slug}" data-umami-event-to="${p.code}">Compare dates →</a>
             </li>`).join("");
   const main = `
     <section class="page-hero">
@@ -201,34 +201,34 @@ function pairPage(pair, d, related) {
 
     <!-- Made by tools/city-pairs.mjs from the prices in tools/city-pairs-data.json: change the words there, not here -->
     <article class="doc">
-      <div class="pp-flow">
-        <div class="pp-top">
-          <div class="pp-fact"><b>${eur(p1.total)}</b><span>for both of you, at the cheapest</span></div>
-          <div class="pp-fact"><b>${second.n}</b><span>${second.words}</span></div>
-          <div class="pp-live">
+      <div class="cp-flow">
+        <div class="cp-top">
+          <div class="cp-fact"><b>${eur(p1.total)}</b><span>for both of you, at the cheapest</span></div>
+          <div class="cp-fact"><b>${second.n}</b><span>${second.words}</span></div>
+          <div class="cp-live">
             <div><b>Find where to meet</b><span>From ${esc(names)}, on your dates</span></div>
             <a class="btn" href="${esc(searchHref(d.homes))}" data-umami-event="city-pair-search" data-umami-event-pair="${pair.slug}">See live prices <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <p class="lead pp-intro">From ${esc(names)}, the cheapest place to meet right now is <strong>${esc(p1.name)}</strong>.</p>
-        <h2 class="pp-h2">The cheapest places to meet</h2>
-        <div class="pp-split">
-          <div class="pp-map-box"><svg class="pp-map" id="pp-map" role="img" aria-label="Map of ${esc(names)} and the cheapest places to meet"></svg></div>
-          <ol class="pp-list">${rows}
+        <p class="lead cp-intro">From ${esc(names)}, the cheapest place to meet right now is <strong>${esc(p1.name)}</strong>.</p>
+        <h2 class="cp-h2">The cheapest places to meet</h2>
+        <div class="cp-split">
+          <div class="cp-map-box"><svg class="cp-map" id="cp-map" role="img" aria-label="Map of ${esc(names)} and the cheapest places to meet"></svg></div>
+          <ol class="cp-list">${rows}
           </ol>
         </div>
       </div>
-      <p class="small pp-note">The lowest return fares per person we found recently, in euros, for flights with at most one stop (<i class="pp-dot c0"></i>from ${esc(A.name)}, <i class="pp-dot c1"></i>from ${esc(B.name)}). Prices change every day: the search shows today's prices for your own dates. Updated ${longDate(d.updated)}.</p>
+      <p class="small cp-note">The lowest return fares per person we found recently, in euros, for flights with at most one stop (<i class="cp-dot c0"></i>from ${esc(A.name)}, <i class="cp-dot c1"></i>from ${esc(B.name)}). Prices change every day: the search shows today's prices for your own dates. Updated ${longDate(d.updated)}.</p>
 
       <h2>Other city pairs</h2>
-      <div class="pp-pairs">${related.map((r) => `<a href="meet/${r.slug}.html">${esc(titleOf(r))}</a>`).join("")}<a class="pp-all" href="city-pairs.html">All city pairs →</a></div>
+      <div class="cp-pairs">${related.map((r) => `<a href="meet/${r.slug}.html">${esc(titleOf(r))}</a>`).join("")}<a class="cp-all" href="city-pairs.html">All city pairs →</a></div>
     </article>`;
   const mapData = {
     homes: d.homes.map((h) => ({ name: h.name, lat: h.lat, lon: h.lon })),
     places: d.places.map((p, i) => ({ n: i + 1, name: p.name, lat: p.lat, lon: p.lon, total: p.total, href: `../${datesHref(d.homes, p)}` })),
   };
   const end = `  <!-- The map (city-pairs.js): its data, and the two small map libraries the home page uses too -->
-  <script type="application/json" id="pp-data">${JSON.stringify(mapData).replace(/</g, "\\u003c")}</script>
+  <script type="application/json" id="cp-data">${JSON.stringify(mapData).replace(/</g, "\\u003c")}</script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" defer></script>
@@ -263,7 +263,7 @@ function listPage(made, data) {
       <p class="lead">Between ${esc(cities.slice(0, -1).join(", "))} and ${esc(cities.at(-1))}: each page shows the cities you can both fly to for the lowest total price, on a map.</p>
       <div class="dest-grid">${cards}
       </div>
-      <p class="small pp-note">The lowest return fares per person we found recently, in euros. Updated ${longDate(today)}.</p>
+      <p class="small cp-note">The lowest return fares per person we found recently, in euros. Updated ${longDate(today)}.</p>
 
       <div class="cta-box">
         <p>Your cities aren't here? The search works from any airport</p>

@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // city-pairs.js — the map on a city-pair page (meet/brussels-stockholm.html...).
 //
-// The page holds its own data (<script type="application/json" id="pp-data">,
+// The page holds its own data (<script type="application/json" id="cp-data">,
 // written by tools/city-pairs.mjs): the two home cities and the cheapest
 // places to meet. This draws them on a map of Europe — real countries, as on
 // the home page (d3-geo and topojson-client, loaded by the page from a CDN) —
@@ -14,14 +14,14 @@
 // ---------------------------------------------------------------------------
 
 (() => {
-  const box = document.querySelector(".pp-map-box");
-  const svg = document.getElementById("pp-map");
-  const source = document.getElementById("pp-data");
+  const box = document.querySelector(".cp-map-box");
+  const svg = document.getElementById("cp-map");
+  const source = document.getElementById("cp-data");
   if (!box || !svg || !source || typeof d3 === "undefined" || typeof topojson === "undefined") return;
 
   const WORLD_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json";
   const data = JSON.parse(source.textContent);
-  const rows = [...document.querySelectorAll(".pp-list li")];
+  const rows = [...document.querySelectorAll(".cp-list li")];
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
   let land = null;
@@ -46,7 +46,7 @@
     proj = d3.geoMercator().fitExtent([[side, 40], [W - side, H - 36]], { type: "MultiPoint", coordinates: points });
     const path = d3.geoPath(proj);
     let out = `<path class="land" d="${path(land)}"></path><path class="borders" d="${path(borders)}"></path>`;
-    out += '<path class="pp-route c0" id="pp-r0"></path><path class="pp-route c1" id="pp-r1"></path>';
+    out += '<path class="cp-route c0" id="cp-r0"></path><path class="cp-route c1" id="cp-r1"></path>';
 
     // Every dot first, then each name where it covers no dot and no other
     // name: on the right, else on the left, above or below.
@@ -79,10 +79,10 @@
     }
     for (const d of dots) {
       out += d.home
-        ? `<circle class="pp-home c${d.i}" cx="${d.x}" cy="${d.y}" r="${d.r}"></circle>`
+        ? `<circle class="cp-home c${d.i}" cx="${d.x}" cy="${d.y}" r="${d.r}"></circle>`
         : `<a class="pin" data-n="${d.n}" href="${esc(d.href)}" aria-label="${esc(d.name)}: compare dates">` +
-          `<circle class="pp-meet-halo" cx="${d.x}" cy="${d.y}" r="${d.r}"></circle>` +
-          `<circle class="pp-meet" cx="${d.x}" cy="${d.y}" r="${pin}"></circle>` +
+          `<circle class="cp-meet-halo" cx="${d.x}" cy="${d.y}" r="${d.r}"></circle>` +
+          `<circle class="cp-meet" cx="${d.x}" cy="${d.y}" r="${pin}"></circle>` +
           `<text class="pin-n" style="font-size:${small ? 10 : 11}px" x="${d.x}" y="${d.y + 4}" text-anchor="middle">${d.n}</text></a>`;
     }
     svg.innerHTML = out + labels;
@@ -99,7 +99,7 @@
     focused = n;
     const place = data.places[n - 1];
     const to = proj([place.lon, place.lat]);
-    data.homes.forEach((h, i) => svg.querySelector(`#pp-r${i}`).setAttribute("d", curve(proj([h.lon, h.lat]), to)));
+    data.homes.forEach((h, i) => svg.querySelector(`#cp-r${i}`).setAttribute("d", curve(proj([h.lon, h.lat]), to)));
     svg.querySelectorAll(".pin").forEach((p) => p.classList.toggle("on", Number(p.dataset.n) === n));
     rows.forEach((r) => r.classList.toggle("on", Number(r.dataset.n) === n));
   }

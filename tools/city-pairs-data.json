@@ -137,11 +137,11 @@
        "direct": true
       },
       {
-       "price": 63,
+       "price": 65,
        "direct": true
       }
      ],
-     "total": 129
+     "total": 131
     },
     {
      "code": "VIE",
@@ -162,8 +162,8 @@
      "total": 132
     }
    ],
-   "reachable": 37,
-   "directForBoth": 15
+   "reachable": 38,
+   "directForBoth": 16
   },
   "berlin-london": {
    "updated": "2026-12-06",
@@ -1776,6 +1776,24 @@
      "total": 142
     },
     {
+     "code": "ALC",
+     "name": "Alicante",
+     "country": "Spain",
+     "lat": 38.3452,
+     "lon": -0.481,
+     "each": [
+      {
+       "price": 94,
+       "direct": true
+      },
+      {
+       "price": 74,
+       "direct": true
+      }
+     ],
+     "total": 168
+    },
+    {
      "code": "MAD",
      "name": "Madrid",
      "country": "Spain",
@@ -1792,24 +1810,6 @@
       }
      ],
      "total": 193
-    },
-    {
-     "code": "BUH",
-     "name": "Bucharest",
-     "country": "Romania",
-     "lat": 44.4377,
-     "lon": 26.0974,
-     "each": [
-      {
-       "price": 94,
-       "direct": true
-      },
-      {
-       "price": 107,
-       "direct": true
-      }
-     ],
-     "total": 201
     }
    ],
    "reachable": 23,
@@ -2730,24 +2730,6 @@
      "total": 99
     },
     {
-     "code": "AGP",
-     "name": "Malaga",
-     "country": "Spain",
-     "lat": 36.7196,
-     "lon": -4.42,
-     "each": [
-      {
-       "price": 42,
-       "direct": true
-      },
-      {
-       "price": 59,
-       "direct": true
-      }
-     ],
-     "total": 101
-    },
-    {
      "code": "BCN",
      "name": "Barcelona",
      "country": "Spain",
@@ -2755,15 +2737,15 @@
      "lon": 2.1699,
      "each": [
       {
-       "price": 40,
+       "price": 44,
        "direct": true
       },
       {
-       "price": 63,
+       "price": 65,
        "direct": true
       }
      ],
-     "total": 103
+     "total": 109
     },
     {
      "code": "MIL",
@@ -2782,6 +2764,24 @@
       }
      ],
      "total": 110
+    },
+    {
+     "code": "ALC",
+     "name": "Alicante",
+     "country": "Spain",
+     "lat": 38.3452,
+     "lon": -0.481,
+     "each": [
+      {
+       "price": 48,
+       "direct": true
+      },
+      {
+       "price": 63,
+       "direct": true
+      }
+     ],
+     "total": 111
     },
     {
      "code": "RIX",
@@ -3609,25 +3609,25 @@
      "total": 129
     },
     {
-     "code": "BCN",
-     "name": "Barcelona",
-     "country": "Spain",
-     "lat": 41.3879,
-     "lon": 2.1699,
+     "code": "MAN",
+     "name": "Manchester",
+     "country": "United Kingdom",
+     "lat": 53.4807,
+     "lon": -2.2344,
      "each": [
       {
-       "price": 78,
+       "price": 41,
        "direct": true
       },
       {
-       "price": 63,
-       "direct": true
+       "price": 94,
+       "direct": false
       }
      ],
-     "total": 141
+     "total": 135
     }
    ],
-   "reachable": 39,
+   "reachable": 40,
    "directForBoth": 15
   },
   "nice-oslo": {
@@ -3950,15 +3950,15 @@
        "direct": true
       },
       {
-       "price": 99,
-       "direct": false
+       "price": 79,
+       "direct": true
       }
      ],
-     "total": 203
+     "total": 183
     }
    ],
-   "reachable": 23,
-   "directForBoth": 9
+   "reachable": 25,
+   "directForBoth": 11
   },
   "oslo-paris": {
    "updated": "2026-12-06",
@@ -4581,6 +4581,24 @@
      "total": 122
     },
     {
+     "code": "ALC",
+     "name": "Alicante",
+     "country": "Spain",
+     "lat": 38.3452,
+     "lon": -0.481,
+     "each": [
+      {
+       "price": 79,
+       "direct": true
+      },
+      {
+       "price": 63,
+       "direct": true
+      }
+     ],
+     "total": 142
+    },
+    {
      "code": "RIX",
      "name": "Riga",
      "country": "Latvia",
@@ -4597,28 +4615,10 @@
       }
      ],
      "total": 143
-    },
-    {
-     "code": "PMI",
-     "name": "Palma",
-     "country": "Spain",
-     "lat": 39.5696,
-     "lon": 2.6502,
-     "each": [
-      {
-       "price": 60,
-       "direct": true
-      },
-      {
-       "price": 95,
-       "direct": true
-      }
-     ],
-     "total": 155
     }
    ],
    "reachable": 40,
-   "directForBoth": 13
+   "directForBoth": 12
   },
   "rome-stockholm": {
    "updated": "2026-12-06",
@@ -4692,24 +4692,6 @@
      "total": 97
     },
     {
-     "code": "BCN",
-     "name": "Barcelona",
-     "country": "Spain",
-     "lat": 41.3879,
-     "lon": 2.1699,
-     "each": [
-      {
-       "price": 46,
-       "direct": true
-      },
-      {
-       "price": 63,
-       "direct": true
-      }
-     ],
-     "total": 109
-    },
-    {
      "code": "TIA",
      "name": "Tirana",
      "country": "Albania",
@@ -4746,6 +4728,24 @@
      "total": 123
     },
     {
+     "code": "VIE",
+     "name": "Vienna",
+     "country": "Austria",
+     "lat": 48.2082,
+     "lon": 16.3738,
+     "each": [
+      {
+       "price": 43,
+       "direct": true
+      },
+      {
+       "price": 93,
+       "direct": true
+      }
+     ],
+     "total": 136
+    },
+    {
      "code": "MAD",
      "name": "Madrid",
      "country": "Spain",
@@ -4764,26 +4764,26 @@
      "total": 140
     },
     {
-     "code": "MIL",
-     "name": "Milan",
-     "country": "Italy",
-     "lat": 45.4637,
-     "lon": 9.1882,
+     "code": "PRG",
+     "name": "Prague",
+     "country": "Czechia",
+     "lat": 50.0755,
+     "lon": 14.4378,
      "each": [
       {
-       "price": 76,
-       "direct": false
+       "price": 67,
+       "direct": true
       },
       {
-       "price": 72,
+       "price": 79,
        "direct": true
       }
      ],
-     "total": 148
+     "total": 146
     }
    ],
    "reachable": 38,
-   "directForBoth": 16
+   "directForBoth": 17
   }
  }
 }
