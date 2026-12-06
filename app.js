@@ -389,21 +389,29 @@ addOrigin();
 // ===========================================================================
 
 const goingInput = $("going-input");
-const SPARK_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"></path></svg>';
+const goingField = $("going-field");
 const PLANE_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="transform: rotate(45deg)" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"></path></svg>';
+const PHONE_LAYOUT = matchMedia("(max-width: 860px)");
+// Phones: "A city I choose" was tapped, so the city box shows instead of the
+// two choices (until "×", or until you leave it empty).
+let goingCityPicked = false;
 
 const hasDestination = () => Boolean(goingInput.dataset.code);
 
 // The box, the search button and the hint under the bar follow the choice.
 function updateGoing() {
   const chosen = hasDestination();
-  $("going-field").classList.toggle("has-destination", chosen);
-  $("going-icon").innerHTML = chosen ? PLANE_ICON : SPARK_ICON;
+  const typed = goingInput.value !== "";
+  goingField.classList.toggle("has-destination", chosen);
+  goingField.classList.toggle("has-text", typed); // computers: the text takes the place of the "Anywhere" tag
+  goingField.classList.toggle("is-city", typed || goingCityPicked); // phones: the city box instead of the two choices
+  goingInput.placeholder = PHONE_LAYOUT.matches ? "Type a city" : "or type a city";
+  $("going-icon").innerHTML = chosen ? PLANE_ICON : "";
   $("going-sub").textContent = chosen ? "Your trip, together" : "We find the middle";
-  $("going-clear").hidden = !goingInput.value;
+  $("going-clear").hidden = !(typed || goingCityPicked);
   $("search-btn-text").textContent = chosen ? "Find dates" : "Find destinations";
   $("bar-hint").textContent = chosen
-    ? "We compare the coming weekends for you. Clear “Going to” (×) to find a place in the middle instead."
+    ? "We compare the coming weekends for you. Clear the city (×) to find a place in the middle instead."
     : "Free · no account needed · you book directly on Aviasales";
   $("bar-hint").classList.toggle("is-trust", !chosen); // the "Free ·" line is left out on phones
 }
@@ -415,10 +423,29 @@ setupAutocomplete(goingInput, $("going-suggestions"), () => {
 $("going-clear").addEventListener("click", () => {
   goingInput.value = "";
   for (const key of ["code", "label", "lat", "lon"]) delete goingInput.dataset[key];
+  goingCityPicked = false;
   updateGoing();
   updateWhenFields();
-  goingInput.focus();
+  if (!PHONE_LAYOUT.matches) goingInput.focus(); // (on a phone the two choices are back instead)
 });
+// A click on the "Anywhere" tag is a click in the box.
+$("going-tag").addEventListener("click", () => goingInput.focus());
+// Phones: "A city I choose" opens the city box, with the keyboard; left
+// empty, it goes back to the two choices (empty = Anywhere).
+function pickGoingCity() {
+  goingCityPicked = true;
+  updateGoing();
+  goingInput.focus();
+  goingInput.select(); // (a city already there: typing replaces it)
+}
+$("gs-city").addEventListener("click", pickGoingCity);
+goingInput.addEventListener("blur", () => {
+  if (goingCityPicked && !goingInput.value) {
+    goingCityPicked = false;
+    updateGoing();
+  }
+});
+PHONE_LAYOUT.addEventListener("change", updateGoing);
 
 // Coming from a card on the Destinations page ("index.html?to=LIS&name=Lisbon"):
 // "Going to" is already filled in. The search's place position comes from the
@@ -1126,6 +1153,7 @@ summaryEl.addEventListener("click", (event) => {
   if (edit === "bar" && editingBar) return closeBarEditor(); // the × on the right
   openBarEditor();
   setWhenOpen(edit === "when");
+  if (edit === "going" && PHONE_LAYOUT.matches) return pickGoingCity(); // (a tap on "Anywhere" there: to choose a city)
   const field = edit === "origin" ? originsEl.querySelectorAll(".origin-cell input[type=text]")[Number(target.dataset.index)]
     : edit === "going" ? goingInput
     : null;

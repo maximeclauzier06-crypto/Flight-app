@@ -61,7 +61,10 @@ it (they never widen by themselves). The hint also offers a looser limit
 when it would help ("Allow 4 h → +2 weekends, up to €23 less").
 
 Already know where you're going? Pick it in **Going to** (left empty, it means
-"Anywhere" — find the middle). The page then compares **dates** instead of
+"Anywhere" — find the middle). On a computer, "Anywhere" shows as a yellow tag
+that is already picked, with "or type a city" after it; on a phone, the box is
+"Where to meet" with two choices, **Anywhere | A city I choose** (the second
+turns into the city box; left empty, it goes back). The page then compares **dates** instead of
 places: the coming weekends as a small price chart, and for the chosen
 weekend the other ways to do it (Thu → Sun, Fri → Mon, ...) cheapest first,
 each with how much it saves compared with the usual Fri → Sun.
@@ -75,7 +78,7 @@ The page talks to the Supabase function below, so you need internet.
 
 The live site is published by GitHub Pages from the `main` branch: every push
 updates it within a few minutes. Browsers may keep a file for 10 minutes, so
-`index.html` links our files with a version (`styles.css?v=2026-12-06.3`): change
+`index.html` links our files with a version (`styles.css?v=2026-12-06.4`): change
 that date in all its links (and in the other pages') whenever `styles.css`, `auth.js`, `geo.js` or `app.js`
 change, so nobody gets the new page with an old stylesheet. The `CNAME` file holds the domain
 (`halfwaytrips.com`, bought separately); its DNS points to GitHub Pages.

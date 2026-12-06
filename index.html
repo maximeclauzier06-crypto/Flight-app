@@ -34,7 +34,7 @@
   <!-- "?v=..." is the version of our own files: change it (here and at the bottom)
        whenever styles.css, geo.js or app.js change, so browsers that kept the old
        files fetch the new ones together with the new page. -->
-  <link rel="stylesheet" href="styles.css?v=2026-12-06.3">
+  <link rel="stylesheet" href="styles.css?v=2026-12-06.4">
   <!-- Visitor statistics (Umami Cloud): no cookies, nothing personal. It only counts
        visits on the live site (data-domains: halfwaytrips.com and www), so testing on your computer isn't counted. The website ID is public
        by nature. What else is counted: see track() in app.js. -->
@@ -154,15 +154,24 @@
           <div class="divider divider-origins"></div>
 
           <!-- Where to: empty = "Anywhere" (we find the middle); a city = we compare
-               the dates to go there together. -->
+               the dates to go there together. On a computer, "Anywhere" is a
+               yellow tag that is already picked, with "or type a city" after it
+               (typing replaces the tag). On a phone, two choices instead,
+               [Anywhere | A city I choose]: the second one turns them into the
+               city box (styles.css, phones; app.js 3c). -->
           <div class="field field-going" id="going-field">
             <div class="going-head">
-              <label for="going-input">Going to</label>
+              <label for="going-input" id="going-label"><span class="gl-computer">Going to</span><span class="gl-phone">Where to meet</span></label>
               <button type="button" class="going-clear" id="going-clear" aria-label="Back to Anywhere" title="Back to Anywhere" hidden>×</button>
             </div>
+            <div class="going-switch" role="group" aria-labelledby="going-label">
+              <button type="button" class="gs-option" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"></path></svg>Anywhere</button>
+              <button type="button" class="gs-option" id="gs-city" aria-pressed="false">A city I choose</button>
+            </div>
             <div class="going-row">
+              <span class="going-tag" id="going-tag" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"></path></svg>Anywhere</span>
               <span class="going-icon" id="going-icon" aria-hidden="true"></span>
-              <input type="text" id="going-input" placeholder="Anywhere" autocomplete="off">
+              <input type="text" id="going-input" placeholder="or type a city" autocomplete="off" aria-describedby="going-sub">
             </div>
             <div class="going-sub" id="going-sub">We find the middle</div>
             <ul class="suggestions" role="listbox" id="going-suggestions"></ul>
@@ -379,8 +388,8 @@
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <script src="auth.js?v=2026-12-06.3"></script>
-  <script src="geo.js?v=2026-12-06.3"></script>
-  <script src="app.js?v=2026-12-06.3"></script>
+  <script src="auth.js?v=2026-12-06.4"></script>
+  <script src="geo.js?v=2026-12-06.4"></script>
+  <script src="app.js?v=2026-12-06.4"></script>
 </body>
 </html>

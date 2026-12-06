@@ -209,13 +209,24 @@ button, input, select { font-family: inherit; }
 .search-bar .field-when { flex: 0 0 auto; min-width: 190px; } /* as wide as its summary needs */
 
 /* "Going to": Anywhere (we find the middle) or a city chosen in advance */
-.search-bar .field-going { flex: 0 0 210px; border-radius: 16px; transition: background 0.15s; }
+.search-bar .field-going { flex: 0 0 250px; border-radius: 16px; transition: background 0.15s; }
 .field-going.has-destination { background: var(--going-fill); }
 .going-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 4px; min-height: 20px; }
 .search-bar .going-head label { margin: 0; }
 .going-row { display: flex; align-items: center; gap: 8px; }
-.going-icon { flex: none; display: inline-flex; color: var(--action); }
-.field-going.has-destination .going-icon { color: var(--accent); }
+.going-icon { flex: none; display: inline-flex; color: var(--accent); }
+.going-icon:empty { display: none; } /* (the plane, once a city is chosen) */
+/* "Anywhere" as a yellow tag, already picked; typing a city replaces it */
+.going-tag {
+  flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px 4px 8px; border-radius: 999px; cursor: text;
+  background: var(--action); color: var(--action-ink); font-family: var(--font-display); font-size: 15px; font-weight: 700; line-height: 1.25;
+}
+.field-going.has-text .going-tag { display: none; }
+@media (min-width: 861px) {
+  .field-going:not(.has-text) .going-row input { font-size: 16px; } /* "or type a city", next to the tag */
+}
+/* The two choices are for phones (see "Smaller screens") */
+.going-switch, .gl-phone { display: none; }
 .going-row input {
   flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0;
   color: var(--ink); font-family: var(--font-display); font-size: 18px; font-weight: 700;
@@ -1338,15 +1349,27 @@ body:has(.home-more) .page-footer { margin-top: 0; }
   .table-box { padding-top: 0; }
 
   /* The search bar as a compact grid: the departures one under the other
-     (app.js), then "When" (narrower, left) and "Going to" (wider, right), then
-     the button across */
-  .search-bar { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); padding: 6px; border-radius: 20px; }
+     (app.js), then "Where to meet", "When" and the button, each across */
+  .search-bar { display: grid; grid-template-columns: minmax(0, 1fr); padding: 6px; border-radius: 20px; }
   .search-bar .origins { grid-column: 1 / -1; grid-row: 1; }
   .search-bar .divider-origins { grid-column: 1 / -1; grid-row: 2; width: auto; height: 1px; margin: 0 10px; }
-  .search-bar .field-when { grid-column: 1; grid-row: 3; min-width: 0; border-right: 1px solid var(--line); }
-  .search-bar .field-going { grid-column: 2; grid-row: 3; }
-  .search-btn { grid-column: 1 / -1; grid-row: 4; }
-  .search-bar .divider:not(.divider-origins) { display: none; }
+  .search-bar .field-going { grid-column: 1 / -1; grid-row: 3; }
+  .search-bar .divider:not(.divider-origins) { grid-column: 1 / -1; grid-row: 4; width: auto; height: 1px; margin: 0 10px; }
+  .search-bar .field-when { grid-column: 1 / -1; grid-row: 5; min-width: 0; }
+  .search-btn { grid-column: 1 / -1; grid-row: 6; }
+  /* "Where to meet": two choices, [✦ Anywhere | A city I choose] (board 62, C).
+     "A city I choose", or a city already there, turns them into the city box
+     (as tall, so nothing under it moves; app.js 3c) */
+  .gl-computer, .going-tag, .going-sub { display: none; }
+  .gl-phone { display: inline; }
+  .going-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--tint); }
+  .gs-option {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 8px; border: 0; border-radius: 10px; cursor: pointer;
+    background: transparent; color: var(--soft); font-family: var(--font-body); font-size: 14px; font-weight: 800; white-space: nowrap;
+  }
+  .gs-option[aria-pressed="true"] { background: var(--action); color: var(--action-ink); cursor: default; }
+  .field-going.is-city .going-switch, .field-going:not(.is-city) .going-row { display: none; }
+  .going-row { min-height: 44px; }
   .search-bar .field, .origin-cell { padding: 8px 10px; }
   .search-bar label { font-size: 10px; letter-spacing: 0.6px; }
   .origin-cell input[type="text"], .going-row input, .when-button { font-size: 15px; }
@@ -1358,11 +1381,10 @@ body:has(.home-more) .page-footer { margin-top: 0; }
   .origin-cell input[type="text"] { grid-area: input; }
   .origin-cell .people { grid-area: people; margin-top: 0; }
   .people-text { display: none; } /* the avatars already show how many */
-  .going-sub { margin-top: 5px; font-size: 11px; }
   .search-btn { justify-content: center; margin-top: 6px; padding: 13px; border-radius: 14px; font-size: 15px; }
   /* Dropdowns can be wider than their half of the bar, and stay on screen */
   .suggestions { min-width: 0; width: min(340px, calc(100vw - 48px)); }
-  .origin-cell.has-left .suggestions, .field-going .suggestions { left: auto; right: 0; } /* fields on the right open leftwards */
+  .origin-cell.has-left .suggestions { left: auto; right: 0; } /* fields on the right open leftwards */
   .when-popover { left: 0; right: auto; width: min(380px, calc(100vw - 48px)); }
   .bar-extras { gap: 10px; margin-top: 12px; }
   .bar-hint { font-size: 12px; }
